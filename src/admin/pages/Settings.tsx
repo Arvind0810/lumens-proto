@@ -77,8 +77,8 @@ export default function AdminSettingsPage() {
             </Field>
             <div className="space-y-1.5">
               <Label>Logo preview</Label>
-              <div className="flex h-9 items-center gap-2 rounded-lg border bg-muted/30 px-3">
-                <LogoMark className="size-6" />
+              <div className="flex h-14 items-center gap-2.5 rounded-lg border bg-muted/30 px-3">
+                <LogoMark className="size-11" />
                 <span className="font-semibold">
                   {draft.logoText || draft.siteName}
                   <span className="text-primary"> LED</span>

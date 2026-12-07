@@ -9,7 +9,7 @@ export function SampleBadge({ className, label = 'Sample' }: { className?: strin
       <span
         tabIndex={0}
         className={cn(
-          'inline-flex shrink-0 cursor-help items-center gap-1 rounded-full border border-dashed border-primary/60 bg-primary/10 px-1.5 py-px align-middle text-[10px] font-medium tracking-wide text-amber-strong uppercase',
+          'inline-flex shrink-0 cursor-help items-center gap-1 rounded-full border border-dashed border-warning/80 bg-warning/15 px-1.5 py-px align-middle text-[10px] font-medium tracking-wide text-warning-strong uppercase',
           className,
         )}
       >

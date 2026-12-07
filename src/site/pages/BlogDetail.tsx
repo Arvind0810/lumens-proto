@@ -75,7 +75,7 @@ export default function BlogDetailPage() {
       </article>
 
       {related.length > 0 && (
-        <section className="mt-20 bg-[#F3EEE6] py-16 sm:py-20" aria-labelledby="related">
+        <section className="mt-20 bg-band py-16 sm:py-20" aria-labelledby="related">
           <Container>
             <h2 id="related" className="mb-8 text-2xl font-semibold tracking-tight text-ink">
               Keep reading

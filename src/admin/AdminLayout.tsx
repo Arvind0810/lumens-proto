@@ -69,7 +69,7 @@ function SidebarShell({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <Link to="/admin" onClick={onNavigate} className="flex h-14 items-center gap-2.5 border-b border-sidebar-border px-5">
-        <LogoMark className="size-7" />
+        <LogoMark className="size-10" />
         <div className="leading-tight">
           <p className="text-[14px] font-semibold text-white">{siteName}</p>
           <p className="text-[11px] text-sidebar-muted">Admin console</p>

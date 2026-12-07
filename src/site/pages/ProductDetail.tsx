@@ -63,7 +63,7 @@ function SpecTable({ product }: { product: Product }) {
         .filter((g) => g.rows.length)
         .map((g) => (
           <div key={g.id} className="overflow-hidden rounded-xl border bg-card">
-            <h3 className="border-b bg-[#F3EEE6] px-5 py-3 text-[13px] font-semibold tracking-wide text-ink uppercase">{g.name}</h3>
+            <h3 className="border-b bg-band px-5 py-3 text-[13px] font-semibold tracking-wide text-ink uppercase">{g.name}</h3>
             <table className="w-full text-[14px]">
               <tbody>
                 {g.rows.map((r) => (

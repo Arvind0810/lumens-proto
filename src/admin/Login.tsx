@@ -79,8 +79,8 @@ export default function AdminLogin() {
               {busy ? 'Signing in…' : 'Sign in'}
             </Button>
           </form>
-          <div className="mt-6 flex gap-2.5 rounded-lg border border-dashed border-primary/50 bg-primary/5 p-3 text-[12.5px] text-muted-foreground">
-            <Info className="mt-0.5 size-4 shrink-0 text-amber-strong" />
+          <div className="mt-6 flex gap-2.5 rounded-lg border border-dashed border-warning/70 bg-accent p-3 text-[12.5px] text-muted-foreground">
+            <Info className="mt-0.5 size-4 shrink-0 text-warning-strong" />
             <p>
               <span className="font-medium text-foreground">Demo mode:</span> any email and password will work. Use a team member’s email (for example{' '}
               <span className="font-mono text-[11.5px]">ananya.iyer@lumenled.example</span>) to sign in as them.

@@ -28,7 +28,7 @@ export default function ClientsPage() {
         </div>
         <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 lg:grid-cols-4">
           {list.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={(i % 4) * 50} className="group flex aspect-[3/2] flex-col items-center justify-center bg-card p-4 text-center transition hover:bg-[#FBF6EE]">
+            <Reveal as="li" key={c.id} delay={(i % 4) * 50} className="group flex aspect-[3/2] flex-col items-center justify-center bg-card p-4 text-center transition hover:bg-band">
               <span className="flex items-center gap-2 text-ink/55 transition group-hover:text-ink">
                 <span className="flex size-8 items-center justify-center rounded-lg border-2 border-current text-[13px] font-bold">{c.logoText.charAt(0)}</span>
                 <span className="text-[17px] leading-tight font-semibold tracking-tight sm:text-lg">{c.logoText}</span>
@@ -40,7 +40,7 @@ export default function ClientsPage() {
       </Container>
 
       {quotes.length > 0 && (
-        <section className="bg-[#F3EEE6] py-16 sm:py-24">
+        <section className="bg-band py-16 sm:py-24">
           <Container>
             <SectionHeading eyebrow="In their words" title="What changes after the lights go on" />
             <div className="grid gap-5 md:grid-cols-2">

@@ -149,7 +149,7 @@ function StatusBreakdown() {
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-muted">
                   <div
-                    className={cn('h-full rounded-full transition-all duration-500', status === 'spam' || status === 'closed' ? 'bg-muted-foreground/40' : 'bg-primary')}
+                    className={cn('h-full rounded-full transition-all duration-500', status === 'closed' || status === 'spam' ? 'bg-muted-foreground/40' : ENQUIRY_STATUS[status].dot)}
                     style={{ width: `${(count / max) * 100}%` }}
                   />
                 </div>

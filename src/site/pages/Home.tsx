@@ -153,7 +153,7 @@ function FeaturedCarousel() {
   if (!featured.length) return null
 
   return (
-    <section className="relative overflow-hidden bg-[#F3EEE6] py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-band py-20 sm:py-28">
       <div className="pointer-events-none absolute -top-40 right-0 size-[520px] glow-amber opacity-40" />
       <Container className="relative">
         <SectionHeading
@@ -206,7 +206,7 @@ function WhyLumen() {
         <SectionHeading tone="dark" eyebrow="Why Lumen" title="Engineered in India, for Indian conditions" description="Voltage swings, dust, monsoon humidity and 45 °C ceilings: we design for the site, not the showroom." />
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
-            <Reveal key={w.title} delay={i * 80} className="group bg-ink p-7 transition hover:bg-[#221a14]">
+            <Reveal key={w.title} delay={i * 80} className="group bg-ink p-7 transition hover:bg-white/[0.03]">
               <div className="relative inline-flex">
                 <div className="absolute inset-0 rounded-xl bg-primary/40 opacity-0 blur-lg transition group-hover:opacity-100" />
                 <span className="relative flex size-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
@@ -317,7 +317,7 @@ function LatestInsights() {
   const posts = usePublishedBlogs().slice(0, LATEST_POSTS)
   if (!posts.length) return null
   return (
-    <section className="bg-[#F3EEE6] py-20 sm:py-28">
+    <section className="bg-band py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Latest insights"

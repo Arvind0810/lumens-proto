@@ -26,7 +26,7 @@ export function Img({ mediaId, src, alt, width = 1200, className, imgClassName, 
   const failed = !url || failedUrl === url
 
   return (
-    <div className={cn('relative overflow-hidden bg-gradient-to-br from-[#3a2b1d] via-[#241a12] to-[#140f0b]', className)}>
+    <div className={cn('relative overflow-hidden bg-gradient-to-br from-[#2c2d31] via-[#1c1d20] to-[#121315]', className)}>
       {failed ? (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="absolute inset-0 glow-amber opacity-60" />

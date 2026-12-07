@@ -111,7 +111,7 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      <section className="bg-[#F3EEE6] py-16 sm:py-24">
+      <section className="bg-band py-16 sm:py-24">
         <Container>
           <SectionHeading eyebrow="What we value" title="How we work" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

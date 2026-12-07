@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 
 export const ENQUIRY_STATUS: Record<EnquiryStatus, { label: string; variant: 'info' | 'warning' | 'success' | 'muted' | 'destructive'; dot: string }> = {
   new: { label: 'New', variant: 'info', dot: 'bg-info' },
-  in_progress: { label: 'In progress', variant: 'warning', dot: 'bg-primary' },
+  in_progress: { label: 'In progress', variant: 'warning', dot: 'bg-warning' },
   quoted: { label: 'Quoted', variant: 'success', dot: 'bg-success' },
   closed: { label: 'Closed', variant: 'muted', dot: 'bg-muted-foreground' },
   spam: { label: 'Spam', variant: 'destructive', dot: 'bg-destructive' },

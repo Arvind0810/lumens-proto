@@ -22,7 +22,7 @@ import { PageHeader } from '../components/PageHeader'
 import { SearchInput } from '../components/SearchInput'
 import { EMAIL_RE, FilterSelect, ListCard, RowActions } from '../secondary/kit'
 
-const AVATAR_COLORS = ['#F5A623', '#4F8FD6', '#D46A9F', '#3BA58B', '#8A6BD1', '#E0714F']
+const AVATAR_COLORS = ['#D42A1F', '#4F8FD6', '#D46A9F', '#3BA58B', '#8A6BD1', '#E0714F']
 
 export default function AdminUsersPage() {
   const users = useDemoStore((s) => s.users)
