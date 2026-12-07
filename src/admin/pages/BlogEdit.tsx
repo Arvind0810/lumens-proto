@@ -87,7 +87,7 @@ function BlogForm({ initial, isNew }: { initial: BlogPost; isNew: boolean }) {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    document.title = `${draft.title || 'New post'} | Blogs | Lumen LED Admin`
+    document.title = `${draft.title || 'New post'} | Blogs | Lumens LED Admin`
   }, [draft.title])
 
   const tagSuggestions = useMemo(() => [...new Set(blogs.flatMap((b) => b.tags))].sort(), [blogs])
@@ -211,7 +211,7 @@ function BlogForm({ initial, isNew }: { initial: BlogPost; isNew: boolean }) {
             <div className="rounded-lg border bg-muted/30 p-3">
               <p className="text-[11px] tracking-wide text-muted-foreground uppercase">Search preview</p>
               <p className="mt-1 truncate text-[15px] text-info">{draft.seo.metaTitle || draft.title || 'Post title'}</p>
-              <p className="truncate font-mono text-[11.5px] text-success">lumenled.example/blogs/{draft.slug}</p>
+              <p className="truncate font-mono text-[11.5px] text-success">lumensled.example/blogs/{draft.slug}</p>
               <p className="line-clamp-2 text-[13px] text-muted-foreground">{draft.seo.metaDescription || draft.excerpt || 'Meta description appears here.'}</p>
             </div>
             <div className="space-y-1.5">

@@ -1,6 +1,6 @@
-# Lumen LED: website and admin prototype
+# Lumens LED: website and admin prototype
 
-A clickable, presentation-ready prototype for **Lumen LED**, an Indian LED lighting manufacturer. It has two parts in one app:
+A clickable, presentation-ready prototype for **Lumens LED**, an Indian LED lighting manufacturer. It has two parts in one app:
 
 - **Public website** at `/`: home, products, product detail, projects, clients, facilities, about, blogs and contact.
 - **Admin dashboard** at `/admin`: dashboard, enquiries, products, categories, blogs, media, company pages, users, roles and settings.

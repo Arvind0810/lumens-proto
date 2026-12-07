@@ -12,8 +12,8 @@ export function LogoMark({ className, alt = '' }: { className?: string; alt?: st
   )
 }
 
-/** `tone` sets the colour of the "Lumen" text beside the mark: 'light' for dark backgrounds. */
-export function Logo({ className, tone = 'dark', name = 'Lumen' }: { className?: string; tone?: 'dark' | 'light'; name?: string }) {
+/** `tone` sets the colour of the "Lumens" text beside the mark: 'light' for dark backgrounds. */
+export function Logo({ className, tone = 'dark', name = 'Lumens' }: { className?: string; tone?: 'dark' | 'light'; name?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
       <LogoMark className="size-12" />

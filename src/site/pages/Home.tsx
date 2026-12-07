@@ -197,13 +197,13 @@ const WHY = [
   { icon: ShieldCheck, title: 'Warranties up to 7 years', body: 'Backed by LM-80 data and a service network that answers within one working day.' },
 ]
 
-function WhyLumen() {
+function WhyLumens() {
   return (
     <section className="relative overflow-hidden bg-ink py-20 text-paper sm:py-28">
       <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       <div className="pointer-events-none absolute -bottom-48 left-1/2 h-[480px] w-[820px] -translate-x-1/2 glow-amber opacity-50" />
       <Container className="relative">
-        <SectionHeading tone="dark" eyebrow="Why Lumen" title="Engineered in India, for Indian conditions" description="Voltage swings, dust, monsoon humidity and 45 °C ceilings: we design for the site, not the showroom." />
+        <SectionHeading tone="dark" eyebrow="Why Lumens" title="Engineered in India, for Indian conditions" description="Voltage swings, dust, monsoon humidity and 45 °C ceilings: we design for the site, not the showroom." />
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
             <Reveal key={w.title} delay={i * 80} className="group bg-ink p-7 transition hover:bg-white/[0.03]">
@@ -349,7 +349,7 @@ export default function HomePage() {
       <Hero />
       <Categories />
       <FeaturedCarousel />
-      <WhyLumen />
+      <WhyLumens />
       <FeaturedProjects />
       <ClientStrip />
       <Testimonials />

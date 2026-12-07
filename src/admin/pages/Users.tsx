@@ -202,7 +202,7 @@ function UserDialog({ value, onClose }: { value: User | 'new' | null; onClose: (
             <Input id="u-name" value={form.name} aria-invalid={!!errors.name} onChange={(e) => set({ name: e.target.value })} />
           </Field>
           <Field label="Work email" htmlFor="u-email" required error={errors.email}>
-            <Input id="u-email" type="email" value={form.email} aria-invalid={!!errors.email} onChange={(e) => set({ email: e.target.value })} placeholder="name@lumenled.example" />
+            <Input id="u-email" type="email" value={form.email} aria-invalid={!!errors.email} onChange={(e) => set({ email: e.target.value })} placeholder="name@lumensled.example" />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Job title" htmlFor="u-title">

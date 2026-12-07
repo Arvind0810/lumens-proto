@@ -174,7 +174,7 @@ export default function AdminSettingsPage() {
 
         <Section title="Enquiry notifications" description="Every new website enquiry is emailed to these addresses.">
           <Field label="Notification emails" htmlFor="s-notify" error={errors.notificationEmails} hint="Press Enter after each address.">
-            <TagsInput id="s-notify" value={draft.notificationEmails} onChange={(notificationEmails) => patch({ notificationEmails })} placeholder="name@lumenled.example" />
+            <TagsInput id="s-notify" value={draft.notificationEmails} onChange={(notificationEmails) => patch({ notificationEmails })} placeholder="name@lumensled.example" />
           </Field>
         </Section>
       </div>

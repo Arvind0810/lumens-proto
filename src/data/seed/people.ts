@@ -3,11 +3,11 @@ import { daysAgo, hoursAgo } from './time'
 
 export function seedUsers(): User[] {
   return [
-    { id: 'u-vikram', name: 'Vikram Desai', email: 'vikram.desai@lumenled.example', roleId: 'super_admin', active: true, lastLoginAt: hoursAgo(2), avatarColor: '#D42A1F', title: 'Head of Digital' },
-    { id: 'u-rahul', name: 'Rahul Mehta', email: 'rahul.mehta@lumenled.example', roleId: 'admin', active: true, lastLoginAt: hoursAgo(20), avatarColor: '#4F8FD6', title: 'Marketing Manager' },
-    { id: 'u-priya', name: 'Priya Nair', email: 'priya.nair@lumenled.example', roleId: 'editor', active: true, lastLoginAt: hoursAgo(5), avatarColor: '#D46A9F', title: 'Content Lead' },
-    { id: 'u-ananya', name: 'Ananya Iyer', email: 'ananya.iyer@lumenled.example', roleId: 'sales', active: true, lastLoginAt: hoursAgo(1), avatarColor: '#3BA58B', title: 'Key Account Manager, West' },
-    { id: 'u-karan', name: 'Karan Singh', email: 'karan.singh@lumenled.example', roleId: 'sales', active: false, lastLoginAt: daysAgo(34), avatarColor: '#8A6BD1', title: 'Sales Engineer, North' },
+    { id: 'u-vikram', name: 'Vikram Desai', email: 'vikram.desai@lumensled.example', roleId: 'super_admin', active: true, lastLoginAt: hoursAgo(2), avatarColor: '#D42A1F', title: 'Head of Digital' },
+    { id: 'u-rahul', name: 'Rahul Mehta', email: 'rahul.mehta@lumensled.example', roleId: 'admin', active: true, lastLoginAt: hoursAgo(20), avatarColor: '#4F8FD6', title: 'Marketing Manager' },
+    { id: 'u-priya', name: 'Priya Nair', email: 'priya.nair@lumensled.example', roleId: 'editor', active: true, lastLoginAt: hoursAgo(5), avatarColor: '#D46A9F', title: 'Content Lead' },
+    { id: 'u-ananya', name: 'Ananya Iyer', email: 'ananya.iyer@lumensled.example', roleId: 'sales', active: true, lastLoginAt: hoursAgo(1), avatarColor: '#3BA58B', title: 'Key Account Manager, West' },
+    { id: 'u-karan', name: 'Karan Singh', email: 'karan.singh@lumensled.example', roleId: 'sales', active: false, lastLoginAt: daysAgo(34), avatarColor: '#8A6BD1', title: 'Sales Engineer, North' },
   ]
 }
 

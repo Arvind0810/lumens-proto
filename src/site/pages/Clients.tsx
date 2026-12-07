@@ -18,7 +18,7 @@ export default function ClientsPage() {
       <PageHero
         eyebrow="Clients"
         title="2,400+ projects, and most clients come back for the next site"
-        description="Logistics parks, factories, banks, municipal bodies and retail chains rely on Lumen for lighting that keeps performing year after year."
+        description="Logistics parks, factories, banks, municipal bodies and retail chains rely on Lumens for lighting that keeps performing year after year."
         mediaId="m-meeting"
       />
       <Container className="py-14 lg:py-20">

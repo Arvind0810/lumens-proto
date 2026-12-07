@@ -67,7 +67,7 @@ const BLOGS: BlogSeed[] = [
   },
   {
     title: 'Inside our photometry lab: how a datasheet number is made',
-    excerpt: 'A walk through the goniophotometer, the integrating sphere and the 8-hour burn-in behind every Lumen datasheet.',
+    excerpt: 'A walk through the goniophotometer, the integrating sphere and the 8-hour burn-in behind every Lumens datasheet.',
     coverId: 'm-lab-engineer', tags: ['Engineering', 'Behind the scenes'], authorId: 'u-vikram', ago: 45,
     content: `<p>Every luminaire family we launch spends about six weeks in our photometry lab before it reaches the catalogue. Here is what happens to it there.</p>
 <h2>Goniophotometry</h2><p>The fixture is rotated through thousands of angles to build its full light distribution, which becomes the IES and LDT files you load into DIALux.</p>

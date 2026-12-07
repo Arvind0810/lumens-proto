@@ -327,7 +327,7 @@ function ProductForm({ initial, isNew }: { initial: Product; isNew: boolean }) {
             <SeoEditor
               seo={draft.seo}
               onChange={(seo) => patch({ seo })}
-              fallbackTitle={`${draft.name || 'Product name'} | Lumen LED`}
+              fallbackTitle={`${draft.name || 'Product name'} | Lumens LED`}
               fallbackDescription={draft.shortDescription || 'Short description will be used.'}
               slug={draft.slug}
             />

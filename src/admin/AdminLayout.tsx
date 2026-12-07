@@ -219,7 +219,7 @@ export default function AdminLayout() {
   }, [theme])
 
   useEffect(() => {
-    document.title = 'Admin | Lumen LED'
+    document.title = 'Admin | Lumens LED'
   }, [])
 
   if (!signedIn) return <Navigate to="/admin/login" replace />

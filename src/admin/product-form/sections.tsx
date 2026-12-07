@@ -393,7 +393,7 @@ export function SeoEditor({ seo, onChange, fallbackTitle, fallbackDescription, s
         </div>
         <div className={cn('rounded-lg border bg-card p-3.5', seo.noIndex && 'opacity-50')} aria-label="Search result preview">
           <p className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">Search preview</p>
-          <p className="truncate text-[12px] text-muted-foreground">lumenled.example › products › {slug || 'product'}</p>
+          <p className="truncate text-[12px] text-muted-foreground">lumensled.example › products › {slug || 'product'}</p>
           <p className="mt-0.5 line-clamp-1 text-[16px] text-[#1a0dab] dark:text-[#8ab4f8]">{title}</p>
           <p className="mt-0.5 line-clamp-2 text-[12.5px] text-muted-foreground">{description}</p>
         </div>

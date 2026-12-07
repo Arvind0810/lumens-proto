@@ -74,7 +74,7 @@ export function seedCategories(): Category[] {
     out.push({
       id: parent.id, name: parent.name, slug: slugify(parent.name), parentId: null,
       description: parent.description, imageId: parent.imageId, sortOrder: pi + 1,
-      seo: { ...emptySeo(), metaTitle: `${parent.name} | Lumen LED`, metaDescription: parent.description },
+      seo: { ...emptySeo(), metaTitle: `${parent.name} | Lumens LED`, metaDescription: parent.description },
     })
     parent.children.forEach((child, ci) => {
       out.push({
@@ -228,7 +228,7 @@ export function seedProducts(): Product[] {
       ],
       applications: p.apps,
       relatedIds: [],
-      seo: { metaTitle: `${p.name} (${p.sku}) | Lumen LED`, metaDescription: p.short.slice(0, 155), shareImageId: null, noIndex: false },
+      seo: { metaTitle: `${p.name} (${p.sku}) | Lumens LED`, metaDescription: p.short.slice(0, 155), shareImageId: null, noIndex: false },
       status: p.draft ? 'draft' : 'published',
       featured: !!p.featured,
       sortOrder: i + 1,

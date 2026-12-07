@@ -33,7 +33,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow="About Lumen" title="Eighteen years of making light do useful work" mediaId="m-lab-engineer" description="We’re an Indian lighting manufacturer that thinks like an engineering consultancy. Every product and project starts with a measurement." />
+      <PageHero eyebrow="About Lumens" title="Eighteen years of making light do useful work" mediaId="m-lab-engineer" description="We’re an Indian lighting manufacturer that thinks like an engineering consultancy. Every product and project starts with a measurement." />
 
       <Container className="py-16 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -42,7 +42,7 @@ export default function AboutPage() {
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">From retrofit contractor to luminaire maker</h2>
             <div className="mt-5 space-y-4 text-[16px] leading-relaxed text-ink/75">
               <p>
-                Lumen began in 2008 replacing failing fittings in Pune’s auto plants. We kept seeing the same problem: imported luminaires that looked good on a
+                Lumens began in 2008 replacing failing fittings in Pune’s auto plants. We kept seeing the same problem: imported luminaires that looked good on a
                 datasheet and failed after one monsoon.
               </p>
               <p>

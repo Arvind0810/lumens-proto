@@ -61,10 +61,10 @@ export function seedProjects(): Project[] {
 
 export function seedClients(): Client[] {
   const rows: [string, string, string | null, string | null, string | null][] = [
-    ['Westline Logistics', 'Warehousing', 'Lumen ran the retrofit in night shifts and our pick rates went up the week it finished. The energy savings paid for it within the first year and a bit.', 'Sanjay Kulkarni', 'VP Operations'],
+    ['Westline Logistics', 'Warehousing', 'Lumens ran the retrofit in night shifts and our pick rates went up the week it finished. The energy savings paid for it within the first year and a bit.', 'Sanjay Kulkarni', 'VP Operations'],
     ['Arcadia Financial Services', 'BFSI', 'Our staff noticed the difference on day one: no glare on screens, and the evening light feels calmer.', 'Meera Raghavan', 'Head of Facilities'],
     ['Nashik Smart City Ltd', 'Government', null, null, null],
-    ['Sahyadri Auto Components', 'Automotive', 'Flicker was breaking our vision inspection system. Lumen’s engineers solved it in the first site visit.', 'Aditya Joshi', 'Plant Head'],
+    ['Sahyadri Auto Components', 'Automotive', 'Flicker was breaking our vision inspection system. Lumens’ engineers solved it in the first site visit.', 'Aditya Joshi', 'Plant Head'],
     ['Thread & Loom Retail', 'Retail', 'Colour-related returns dropped noticeably after the relight. The track spots make the fabric look true to life.', 'Nisha Kapoor', 'Store Design Lead'],
     ['Coral Bay Resorts', 'Hospitality', null, null, null],
     ['Deccan Cold Chain', 'Cold storage', null, null, null],
@@ -121,18 +121,18 @@ export function seedCertifications(): Certification[] {
 export function seedTestimonials(): Testimonial[] {
   return [
     { id: 't1', quote: 'The retrofit paid for itself in 14 months. More importantly, our pickers can finally read labels on the top racks.', name: 'Sanjay Kulkarni', role: 'VP Operations', company: 'Westline Logistics' },
-    { id: 't2', quote: 'Lumen’s team did the photometric studies before quoting. We knew exactly what lux levels we were buying.', name: 'Meera Raghavan', role: 'Head of Facilities', company: 'Arcadia Financial Services' },
+    { id: 't2', quote: 'Lumens’ team did the photometric studies before quoting. We knew exactly what lux levels we were buying.', name: 'Meera Raghavan', role: 'Head of Facilities', company: 'Arcadia Financial Services' },
     { id: 't3', quote: 'Four thousand eight hundred street lights, and fault tickets arrive before citizens call us. That is the difference.', name: 'R. Deshmukh', role: 'Executive Engineer (sample)', company: 'Municipal Electrical Dept.' },
   ]
 }
 
 export function seedSettings(): SiteSettings {
   return {
-    siteName: 'Lumen LED',
+    siteName: 'Lumens LED',
     tagline: 'Lighting that works',
-    logoText: 'Lumen',
-    salesEmail: 'sales@lumenled.example',
-    supportEmail: 'support@lumenled.example',
+    logoText: 'Lumens',
+    salesEmail: 'sales@lumensled.example',
+    supportEmail: 'support@lumensled.example',
     phone: '+91 20 4000 0000',
     whatsapp: '+91 98000 00000',
     addresses: [
@@ -147,10 +147,10 @@ export function seedSettings(): SiteSettings {
       x: 'https://x.com/',
     },
     defaultSeo: {
-      metaTitle: 'Lumen LED | Commercial & Industrial LED Lighting, Made in India',
+      metaTitle: 'Lumens LED | Commercial & Industrial LED Lighting, Made in India',
       metaDescription: 'BIS-certified LED panels, downlights, high bays, flood and street lights for offices, factories, warehouses and cities. Designed and manufactured in Pune.',
     },
-    notificationEmails: ['sales@lumenled.example', 'ananya.iyer@lumenled.example'],
+    notificationEmails: ['sales@lumensled.example', 'ananya.iyer@lumensled.example'],
     stats: { years: 18, projects: 2400, cities: 140, products: 24 },
   }
 }

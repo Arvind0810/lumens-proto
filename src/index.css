@@ -5,7 +5,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Lumen LED design tokens, taken from the Lumens logo:
+/* Lumens LED design tokens, taken from the Lumens logo:
    red wordmark = brand/action colour, sunburst yellow = light & glow. Neutral charcoal and near-white
    let both read the way they do on the logo's white background. */
 :root {

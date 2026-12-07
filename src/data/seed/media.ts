@@ -61,13 +61,13 @@ const ART: { id: string; kind: FixtureKind; variant: number; name: string; alt: 
 ]
 
 const PDFS: { id: string; name: string; size: number }[] = [
-  { id: 'd-panel-ds', name: 'Lumen-SlimPanel-Datasheet.pdf', size: 842_112 },
-  { id: 'd-downlight-ds', name: 'Lumen-Downlight-Series-Datasheet.pdf', size: 615_904 },
-  { id: 'd-highbay-ds', name: 'Lumen-HighBay-Datasheet.pdf', size: 1_204_224 },
-  { id: 'd-flood-ds', name: 'Lumen-Floodlight-Datasheet.pdf', size: 932_864 },
-  { id: 'd-street-ds', name: 'Lumen-StreetLight-Datasheet.pdf', size: 1_458_176 },
-  { id: 'd-strip-ds', name: 'Lumen-Strip-Datasheet.pdf', size: 402_432 },
-  { id: 'd-catalogue', name: 'Lumen-Product-Catalogue-2026.pdf', size: 9_873_408 },
+  { id: 'd-panel-ds', name: 'Lumens-SlimPanel-Datasheet.pdf', size: 842_112 },
+  { id: 'd-downlight-ds', name: 'Lumens-Downlight-Series-Datasheet.pdf', size: 615_904 },
+  { id: 'd-highbay-ds', name: 'Lumens-HighBay-Datasheet.pdf', size: 1_204_224 },
+  { id: 'd-flood-ds', name: 'Lumens-Floodlight-Datasheet.pdf', size: 932_864 },
+  { id: 'd-street-ds', name: 'Lumens-StreetLight-Datasheet.pdf', size: 1_458_176 },
+  { id: 'd-strip-ds', name: 'Lumens-Strip-Datasheet.pdf', size: 402_432 },
+  { id: 'd-catalogue', name: 'Lumens-Product-Catalogue-2026.pdf', size: 9_873_408 },
   { id: 'd-install-highbay', name: 'HighBay-Installation-Guide.pdf', size: 512_000 },
   { id: 'd-bis-cert', name: 'BIS-Registration-Certificate.pdf', size: 288_768 },
 ]

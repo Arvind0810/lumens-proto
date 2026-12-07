@@ -14,13 +14,13 @@ export default function AdminLogin() {
   const signedIn = useDemoStore((s) => !!s.sessionUserId)
   const signIn = useDemoStore((s) => s.signIn)
   const navigate = useNavigate()
-  const [email, setEmail] = useState('vikram.desai@lumenled.example')
+  const [email, setEmail] = useState('vikram.desai@lumensled.example')
   const [password, setPassword] = useState('demo-password')
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    document.title = 'Sign in | Lumen LED Admin'
+    document.title = 'Sign in | Lumens LED Admin'
   }, [])
 
   if (signedIn && !busy) return <Navigate to="/admin" replace />
@@ -50,7 +50,7 @@ export default function AdminLogin() {
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <h1 className="text-2xl font-semibold tracking-tight">Sign in to the admin console</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Manage products, content and enquiries for the Lumen LED website.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Manage products, content and enquiries for the Lumens LED website.</p>
           <form onSubmit={submit} noValidate className="mt-8 space-y-4">
             <Field label="Work email" htmlFor="email" error={errors.email}>
               <Input
@@ -83,18 +83,18 @@ export default function AdminLogin() {
             <Info className="mt-0.5 size-4 shrink-0 text-warning-strong" />
             <p>
               <span className="font-medium text-foreground">Demo mode:</span> any email and password will work. Use a team member’s email (for example{' '}
-              <span className="font-mono text-[11.5px]">ananya.iyer@lumenled.example</span>) to sign in as them.
+              <span className="font-mono text-[11.5px]">ananya.iyer@lumensled.example</span>) to sign in as them.
             </p>
           </div>
         </div>
-        <p className="text-[12px] text-muted-foreground">© {new Date().getFullYear()} Lumen LED. Prototype for client review.</p>
+        <p className="text-[12px] text-muted-foreground">© {new Date().getFullYear()} Lumens LED. Prototype for client review.</p>
       </div>
       <div className="relative hidden overflow-hidden bg-ink lg:block">
         <Img mediaId="m-warehouse-aisle" width={1400} className="absolute inset-0 opacity-70" eager />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         <div className="absolute inset-0 glow-amber opacity-40 mix-blend-screen" />
         <div className="absolute right-12 bottom-12 left-12 text-paper">
-          <p className="text-[13px] font-medium tracking-wide text-primary uppercase">Lumen LED admin</p>
+          <p className="text-[13px] font-medium tracking-wide text-primary uppercase">Lumens LED admin</p>
           <p className="mt-3 max-w-md text-3xl leading-tight font-semibold tracking-tight">
             One place for your catalogue, your content and every enquiry.
           </p>

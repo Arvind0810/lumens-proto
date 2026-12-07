@@ -52,7 +52,7 @@ function SiteHeader() {
       )}
     >
       <Container className="flex h-16 items-center gap-6 lg:h-[72px]">
-        <Link to="/" aria-label="Lumen LED home" className="shrink-0">
+        <Link to="/" aria-label="Lumens LED home" className="shrink-0">
           <Logo tone={overHero ? 'light' : 'dark'} />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden lg:block">

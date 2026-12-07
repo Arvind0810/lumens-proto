@@ -52,7 +52,7 @@ export default function BlogDetailPage() {
           <div className="mt-6 flex items-center gap-3 border-y py-4">
             {author && <UserAvatar name={author.name} color={author.avatarColor} className="size-10 text-[12px]" />}
             <div className="text-[14px]">
-              <p className="font-medium text-ink">{author?.name ?? 'Lumen editorial team'}</p>
+              <p className="font-medium text-ink">{author?.name ?? 'Lumens editorial team'}</p>
               <p className="flex items-center gap-2 text-muted-foreground">
                 {author?.title && <span>{author.title}</span>}
                 {author?.title && <span aria-hidden>·</span>}
