@@ -7,7 +7,6 @@ import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Img } from '@/components/Img'
-import { SampleBadge } from '@/components/SampleBadge'
 import type { Facility } from '@/data/types'
 import { fmtNumber, uid } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
@@ -65,7 +64,8 @@ export default function AdminFacilitiesPage() {
                   <PublishBadge status={f.status} />
                 </div>
                 <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted-foreground">
-                  <MapPin className="size-3.5" /> {f.location} · {fmtNumber(f.areaSqft)} sq ft <SampleBadge />
+                  <MapPin className="size-3.5" /> {f.location}
+                  {f.areaSqft > 0 && ` · ${fmtNumber(f.areaSqft)} sq ft`}
                 </p>
                 <p className="mt-3 line-clamp-2 text-[13px] text-muted-foreground">{f.summary}</p>
                 <p className="mt-3 text-[12px] text-muted-foreground">{f.capabilities.length} capabilities · {f.imageIds.length} images</p>

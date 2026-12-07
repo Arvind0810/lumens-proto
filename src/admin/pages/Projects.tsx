@@ -101,7 +101,7 @@ export default function AdminProjectsPage() {
                       <Img mediaId={p.imageIds[0]} width={160} className="h-10 w-14 shrink-0 rounded-md" />
                       <span className="min-w-0">
                         <span className="line-clamp-1 font-medium hover:text-amber-strong">{p.title}</span>
-                        <span className="text-[11.5px] text-muted-foreground">{p.year}</span>
+                        {p.year > 0 && <span className="text-[11.5px] text-muted-foreground">{p.year}</span>}
                       </span>
                     </Link>
                   </TableCell>

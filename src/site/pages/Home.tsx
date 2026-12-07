@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Img } from '@/components/Img'
 import { Reveal } from '@/components/Reveal'
+import { SampleBadge } from '@/components/SampleBadge'
 import { Button } from '@/components/ui/button'
 import { fmtNumber } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
@@ -29,16 +30,15 @@ const CAROUSEL_INSET = 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))'
 
 function Hero() {
   const stats = useDemoStore((s) => s.settings.stats)
-  const products = usePublishedProducts()
   const figures = [
     { value: `${stats.years}+`, label: 'Years of manufacturing' },
-    { value: `${fmtNumber(stats.projects)}+`, label: 'Projects delivered' },
-    { value: `${stats.cities}`, label: 'Cities lit across India' },
-    { value: `${products.length}`, label: 'Luminaires in the range' },
+    { value: `${fmtNumber(stats.dailyOutput)}+`, label: 'Luminaires made every day' },
+    { value: `${stats.plants}`, label: 'Manufacturing plants' },
+    { value: `${fmtNumber(stats.workforce)}+`, label: 'Workforce' },
   ]
   return (
     <section className="relative isolate overflow-hidden bg-ink text-paper">
-      <Img mediaId="m-office-lobby" width={2000} className="absolute inset-0 -z-10 opacity-55" eager />
+      <Img mediaId="ls-cat-indoor" width={2000} className="absolute inset-0 -z-10 opacity-55" eager />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/40" />
       <div className="pointer-events-none absolute top-24 -left-40 -z-10 size-[620px] glow-amber opacity-70" />
@@ -48,7 +48,7 @@ function Hero() {
         <div className="max-w-3xl">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[12.5px] font-medium text-primary backdrop-blur">
-              <Sparkles className="size-3.5" /> BIS-certified · Made in Pune, India
+              <Sparkles className="size-3.5" /> BIS-certified · Made in India since 1982
             </span>
           </Reveal>
           <Reveal delay={80}>
@@ -58,8 +58,8 @@ function Hero() {
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-paper/70">
-              Industrial and commercial LED luminaires for offices, factories, warehouses and city streets. Engineered for Indian conditions and built to cut
-              energy bills by up to 60%.
+              Indoor, outdoor, industrial, facade and clean-room LED luminaires from the Lumens Group, made in our own plants in Bangalore, Daman and Vapi
+              for India’s leading companies.
             </p>
           </Reveal>
           <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -99,7 +99,7 @@ function Categories() {
         <SectionHeading
           eyebrow="Product range"
           title="A luminaire for every space you run"
-          description="Six families, one standard: efficient optics, robust drivers and warranties of up to seven years."
+          description="Five product families, all designed and manufactured in-house and BIS certified."
           action={
             <Button asChild variant="outline">
               <Link to="/products">
@@ -159,7 +159,7 @@ function FeaturedCarousel() {
         <SectionHeading
           eyebrow="Featured products"
           title="Specified by engineers, chosen by facility heads"
-          description="Our best-performing luminaires, from high-bay workhorses to CRI 95 retail spots."
+          description="Popular luminaires from across the range, from high bays to clean-room fittings."
           action={
             <div className="flex gap-2">
               <Button variant="outline" size="icon" onClick={() => scroll(-1)} aria-label="Previous products">
@@ -191,10 +191,10 @@ function FeaturedCarousel() {
 }
 
 const WHY = [
-  { icon: Leaf, title: 'Up to 62% energy savings', body: 'Efficacy of up to 150 lm/W, plus sensor and DALI options. Most retrofits pay back in 12–24 months.' },
-  { icon: BadgeCheck, title: 'BIS-certified & NABL-tested', body: 'Every family is registered under IS 10322 and verified in our own accredited photometry lab.' },
-  { icon: Factory, title: 'In-house manufacturing', body: 'SMT, die-casting, assembly and an 8-hour burn-in under one roof, so quality stays in our hands.' },
-  { icon: ShieldCheck, title: 'Warranties up to 7 years', body: 'Backed by LM-80 data and a service network that answers within one working day.' },
+  { icon: Factory, title: '6 plants, 3,50,000 sq ft', body: 'In-house sheet metal, extrusion, SMD assembly and powder coating across Bangalore, Daman and Vapi.' },
+  { icon: BadgeCheck, title: 'BIS & ISO certified', body: 'All products are BIS certified, and quality is checked at every stage from raw material to dispatch.' },
+  { icon: Leaf, title: 'Imported machinery', body: 'Machines from Japan, Italy, the USA and Germany, including Amada, Juki and Topaz lines.' },
+  { icon: ShieldCheck, title: 'Pan-India service', body: 'A skilled service team of more than 50 people, and over 25 years of design experience.' },
 ]
 
 function WhyLumens() {
@@ -203,7 +203,7 @@ function WhyLumens() {
       <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       <div className="pointer-events-none absolute -bottom-48 left-1/2 h-[480px] w-[820px] -translate-x-1/2 glow-amber opacity-50" />
       <Container className="relative">
-        <SectionHeading tone="dark" eyebrow="Why Lumens" title="Engineered in India, for Indian conditions" description="Voltage swings, dust, monsoon humidity and 45 °C ceilings: we design for the site, not the showroom." />
+        <SectionHeading tone="dark" eyebrow="Why Lumens" title="45 years of making light, in our own plants" description="Lumens LED is part of the Lumens Group, which has manufactured lighting for leading brands as an OEM since 1982." />
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
             <Reveal key={w.title} delay={i * 80} className="group bg-ink p-7 transition hover:bg-white/[0.03]">
@@ -236,7 +236,7 @@ function FeaturedProjects() {
       <Container>
         <SectionHeading
           eyebrow="Featured projects"
-          title="Proof in lux, kilowatt-hours and payback"
+          title="Our work"
           action={
             <Button asChild variant="outline">
               <Link to="/projects">
@@ -268,7 +268,7 @@ function ClientStrip() {
   return (
     <section className="border-y bg-card py-10" aria-label="Clients">
       <Container>
-        <p className="text-center text-[12.5px] font-medium tracking-[0.14em] text-muted-foreground uppercase">Trusted by teams across logistics, manufacturing, retail and government</p>
+        <p className="text-center text-[12.5px] font-medium tracking-[0.14em] text-muted-foreground uppercase">Trusted by leading MNCs, industries and builders</p>
       </Container>
       <div className="relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <ul className="flex w-max animate-[marquee_48s_linear_infinite] gap-12 hover:[animation-play-state:paused] motion-reduce:animate-none">
@@ -290,7 +290,7 @@ function Testimonials() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionHeading eyebrow="What clients say" title="Measured results, in their words" />
+        <SectionHeading eyebrow="What clients say" title="Built to the drawing, delivered on time" description={<span className="inline-flex flex-wrap items-center gap-2">Illustrative quotes for the demo. <SampleBadge /></span>} />
         <div className="grid gap-5 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.id} delay={i * 80} as="figure" className="flex flex-col rounded-2xl border bg-card p-7">

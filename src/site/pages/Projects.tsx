@@ -23,8 +23,8 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Case studies"
-        title="Projects measured in lux, kilowatt-hours and payback"
-        description="From 9-floor headquarters to 38 km of smart streets: a selection of installations we designed, supplied and commissioned."
+        title="Our work across India"
+        description="A selection of installations by Lumens LED for leading companies across India."
         mediaId="m-city-dusk"
       />
       <Container className="py-12 lg:py-16">

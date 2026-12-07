@@ -28,14 +28,14 @@ On static hosting, rewrite every path to `index.html`, because the app uses clie
    - pick a follow-up date
 
    The activity timeline updates live.
-3. **Edit a product.** In **Products**, open one (for example *Backlit Panel 45W*). Change the name, add a row under **Specifications**, and switch on **Featured**. Then click **Save & publish**. On the home page, the product now appears in the featured carousel.
+3. **Edit a product.** In **Products**, open one (for example *2×2 Troffer*). Change the name, add a row under **Specifications**, and switch on **Featured**. Then click **Save & publish**. On the home page, the product now appears in the featured carousel.
 4. **Publish a blog post.** In **Blogs**, open the draft *Planning lighting for a new manufacturing plant* (or write a new post) and click **Publish**. It now appears first in **Latest insights** on the home page.
 
 To start over, open the user menu (top right) and choose **Reset demo data**.
 
 ## Sample content
 
-Everything marked with a dashed **SAMPLE** badge stands in for real company facts the client must replace: addresses, phone numbers, certification numbers, client names and quotes. Email addresses use the reserved `.example` domain. Product photos are Unsplash images that load over the internet; if they fail to load, a warm gradient placeholder is shown instead. Product "studio" images are drawn in code (`src/data/product-art.ts`).
+Company facts, products, photography, plants, history, leadership and contact details come from the live site, lumensled.co.in. Images are self-hosted in `public/live/`. The live site lists products without specifications, so every spec is an indicative value for the product type. Product pages say so, and the values should be checked against Lumens datasheets. A dashed **SAMPLE** badge marks content that is still a placeholder: certificate numbers, testimonial quotes and the WhatsApp number. Demo admin users use the reserved `.example` email domain. Product photos are Unsplash images that load over the internet; if they fail to load, a warm gradient placeholder is shown instead. Product "studio" images are drawn in code (`src/data/product-art.ts`).
 
 ## Tech
 
@@ -44,7 +44,7 @@ Vite + React 19 + TypeScript, React Router, Tailwind CSS 4, shadcn-style compone
 | Path | What's there |
 |---|---|
 | `src/data/types.ts` | Domain types |
-| `src/data/seed/` | Mock data: 6 categories with subcategories, 24 products, 6 projects, 12 clients, 2 facilities, 6 certifications, 8 blog posts, 25 enquiries, 5 users and 4 roles |
+| `src/data/seed/` | Seed data: 5 categories with subcategories, 47 products, 5 projects, 16 clients, 6 plants and 4 certifications (from the live site), plus demo data: 8 blog posts, 25 enquiries, 5 users and 4 roles |
 | `src/store/demo-store.ts` | Single client-side store: create/update/delete, enquiry workflow, activity log, reset |
 | `src/site/` | Public website |
 | `src/admin/` | Admin shell, pages and shared admin components |

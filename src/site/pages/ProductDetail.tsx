@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowRight, Check, ChevronRight, Download, FileText, MessageSquareText, ShieldCheck, Truck, Wrench } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Download, FileText, Info, MessageSquareText, ShieldCheck, Truck, Wrench } from 'lucide-react'
 import { toast } from 'sonner'
 import { Img } from '@/components/Img'
 import { Reveal } from '@/components/Reveal'
@@ -81,6 +81,10 @@ function SpecTable({ product }: { product: Product }) {
             </table>
           </div>
         ))}
+      <p className="flex items-start gap-2 text-[13px] text-muted-foreground">
+        <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+        Indicative values for this product type. Please confirm against the latest Lumens datasheet or ask our team.
+      </p>
     </div>
   )
 }
@@ -183,7 +187,7 @@ export default function ProductDetailPage() {
                     </li>
                   )}
                   <li className="flex items-center gap-2">
-                    <Truck className="size-4 text-amber-strong" /> Pan-India delivery in 7–15 working days
+                    <Truck className="size-4 text-amber-strong" /> Pan-India service team
                   </li>
                 </ul>
                 {product.applications.length > 0 && (
@@ -279,7 +283,7 @@ export default function ProductDetailPage() {
                 </div>
               </div>
               <p className="mt-4 flex items-center justify-center gap-2 text-[12.5px] text-muted-foreground">
-                <Wrench className="size-3.5" /> Need a lux plan? Our engineers prepare DIALux layouts free of charge.
+                <Wrench className="size-3.5" /> Need help choosing? Our team can recommend the right luminaire for your site.
               </p>
             </div>
           </aside>

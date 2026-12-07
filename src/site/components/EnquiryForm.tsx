@@ -89,7 +89,7 @@ export function EnquiryForm({
         <h3 className="text-lg font-semibold tracking-tight">Thank you, we’ve got it</h3>
         <p className="mt-1 text-sm text-muted-foreground">Your enquiry reference is</p>
         <p className="mt-2 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-lg font-semibold tracking-wide text-ink">{done}</p>
-        <p className="mt-4 max-w-xs text-[13px] text-muted-foreground">A lighting specialist will contact you within one working day. Please quote this number in any follow-up.</p>
+        <p className="mt-4 max-w-xs text-[13px] text-muted-foreground">Our team will get in touch with you shortly. Please quote this number in any follow-up.</p>
         <Button
           variant="outline"
           className="mt-5"
@@ -161,7 +161,7 @@ export function EnquiryForm({
         {busy ? <Loader2 className="animate-spin" /> : <Send />}
         {busy ? 'Sending…' : submitLabel}
       </Button>
-      <p className="text-center text-[12px] text-muted-foreground">We reply within one working day. No spam, ever.</p>
+      <p className="text-center text-[12px] text-muted-foreground">We use your details only to respond to this enquiry.</p>
     </form>
   )
 }

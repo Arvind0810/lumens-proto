@@ -26,7 +26,7 @@ export function ProjectCard({ project, className, large }: { project: Project; c
             {project.highlights.map((h) => (
               <div key={h.label}>
                 <dt className="text-[11px] tracking-wide text-white/60 uppercase">{h.label}</dt>
-                <dd className="font-mono text-lg font-semibold text-primary">{h.value}</dd>
+                <dd className="text-base font-semibold text-primary">{h.value}</dd>
               </div>
             ))}
           </dl>

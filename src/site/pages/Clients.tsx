@@ -1,11 +1,17 @@
 import { useMemo } from 'react'
 import { Quote } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
-import { SampleBadge } from '@/components/SampleBadge'
+import { Img } from '@/components/Img'
 import { useDemoStore } from '@/store/demo-store'
 import { QuoteBand } from '../components/QuoteBand'
 import { Container, PageHero, SectionHeading } from '../components/Section'
 import { useDocTitle } from '../components/hooks'
+
+const CLIENT_WALLS = [
+  { mediaId: 'ls-clients-mnc', label: 'MNCs & corporate companies' },
+  { mediaId: 'ls-clients-industries', label: 'Industries & warehouses' },
+  { mediaId: 'ls-clients-builders', label: 'Builders & hospitals' },
+]
 
 export default function ClientsPage() {
   useDocTitle('Clients')
@@ -17,15 +23,11 @@ export default function ClientsPage() {
     <>
       <PageHero
         eyebrow="Clients"
-        title="2,400+ projects, and most clients come back for the next site"
-        description="Logistics parks, factories, banks, municipal bodies and retail chains rely on Lumens for lighting that keeps performing year after year."
-        mediaId="m-meeting"
+        title="Trusted by leading MNCs, industries and builders"
+        description="From technology campuses and factories to hospitals and residential developments, companies across India rely on Lumens LED."
+        mediaId="ls-project-infosys"
       />
       <Container className="py-14 lg:py-20">
-        <div className="mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-primary/50 bg-primary/5 px-4 py-3 text-[13.5px] text-muted-foreground">
-          <SampleBadge />
-          Client names and quotes below are sample content for the demo. Replace them with approved references before launch.
-        </div>
         <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 lg:grid-cols-4">
           {list.map((c, i) => (
             <Reveal as="li" key={c.id} delay={(i % 4) * 50} className="group flex aspect-[3/2] flex-col items-center justify-center bg-card p-4 text-center transition hover:bg-band">
@@ -38,6 +40,20 @@ export default function ClientsPage() {
           ))}
         </ul>
       </Container>
+
+      <section className="bg-band py-16 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow="Our customers" title="MNCs, industries, builders and hospitals" />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {CLIENT_WALLS.map((w, i) => (
+              <Reveal as="figure" key={w.mediaId} delay={i * 70} className="overflow-hidden rounded-2xl border bg-white">
+                <Img mediaId={w.mediaId} width={1200} className="aspect-[16/10] bg-none bg-white" imgClassName="object-contain p-3" />
+                <figcaption className="border-t px-5 py-3 text-[14px] font-medium text-ink">{w.label}</figcaption>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {quotes.length > 0 && (
         <section className="bg-band py-16 sm:py-24">

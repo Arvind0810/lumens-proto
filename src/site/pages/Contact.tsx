@@ -23,7 +23,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Tell us about your site. We’ll do the maths."
-        description="Share your requirement and a lighting engineer will reply within one working day with options, a lux plan and pricing."
+        description="Share your requirement and our team will get back to you with suitable products and pricing."
         mediaId="m-office-team"
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -39,7 +39,7 @@ export default function ContactPage() {
           </Button>
         </div>
         <p className="mt-3 flex items-center gap-2 text-[12.5px] text-paper/50">
-          Phone and WhatsApp numbers are placeholders <SampleBadge />
+          WhatsApp number to be confirmed <SampleBadge label="Confirm" />
         </p>
       </PageHero>
 
@@ -94,7 +94,6 @@ export default function ContactPage() {
                 <Reveal key={a.id} delay={180 + i * 60} className="rounded-2xl border bg-card p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-semibold text-ink">{a.label}</h3>
-                    <SampleBadge />
                   </div>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
                     {a.lines}

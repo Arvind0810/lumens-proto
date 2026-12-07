@@ -1,9 +1,11 @@
-import type { Category, Product, SpecGroup, Seo } from '../types'
-import type { FixtureKind } from '../product-art'
-import { daysAgo } from './time'
+import type { Category, Product, ProductDocument, Seo, SpecGroup } from '../types'
 import { slugify } from '@/lib/slug'
+import { packshotId } from './media'
+import { daysAgo } from './time'
 
 export const emptySeo = (): Seo => ({ metaTitle: '', metaDescription: '', shareImageId: null, noIndex: false })
+
+/* ------------------------------------------------------------- categories */
 
 interface CategorySeed {
   id: string
@@ -13,57 +15,47 @@ interface CategorySeed {
   children: { id: string; name: string; description: string }[]
 }
 
+/** Product families and copy from lumensled.co.in (Indoor, Outdoor, Industrial, Facade, Pharmacy). */
 const CATEGORY_TREE: CategorySeed[] = [
   {
-    id: 'c-panel', name: 'Panel Lights', imageId: 'm-office-open',
-    description: 'Flat, glare-controlled panels for offices, classrooms and healthcare, in grid-ceiling and surface formats.',
+    id: 'c-indoor', name: 'Indoor Lights', imageId: 'ls-cat-indoor',
+    description: 'Indoor lighting is a key part of interior design. Balanced, focused lighting, with the right intensity and colour temperature, creates a pleasant space to work and live in.',
     children: [
-      { id: 'c-panel-slim', name: 'Slim Edge-lit Panels', description: '10 mm edge-lit panels for 600 × 600 grid ceilings.' },
-      { id: 'c-panel-backlit', name: 'Backlit Panels', description: 'Direct-lit panels with higher efficacy and lower cost per lumen.' },
-      { id: 'c-panel-surface', name: 'Surface Panels', description: 'Surface-mounted panels for gypsum and concrete ceilings.' },
+      { id: 'c-indoor-panels', name: 'Panels & Troffers', description: '2×2, 1×4 and edge-lit panels for grid and gypsum ceilings.' },
+      { id: 'c-indoor-linear', name: 'Linear Lights', description: 'Suspended, surface and recessed linear profiles, optics, honeycomb and grille.' },
+      { id: 'c-indoor-down', name: 'Downlights & Spots', description: 'Downlights, cylinders, spot and track lights for lobbies, retail and hospitality.' },
+      { id: 'c-indoor-decor', name: 'Architectural & Decorative', description: 'Geometric moon lights, drum lights and architectural shapes.' },
     ],
   },
   {
-    id: 'c-downlight', name: 'Downlights', imageId: 'm-office-corridor',
-    description: 'Recessed and adjustable downlights for corridors, lobbies, hospitality and retail.',
+    id: 'c-outdoor', name: 'Outdoor Lights', imageId: 'ls-cat-outdoor',
+    description: 'Outdoor lighting for safety and commerce: durable, weatherproof luminaires with high-quality materials and workmanship, designed for safe handling and easy fitting.',
     children: [
-      { id: 'c-downlight-cob', name: 'COB Downlights', description: 'Deep-recessed COB downlights with UGR < 19 optics.' },
-      { id: 'c-downlight-slim', name: 'Slim Downlights', description: 'Low-profile downlights for shallow false ceilings.' },
-      { id: 'c-downlight-spot', name: 'Adjustable Spotlights', description: 'Tiltable accent lights for display and feature walls.' },
+      { id: 'c-outdoor-street', name: 'Street & Flood Lights', description: 'Street lights and floodlights for roads, campuses and yards.' },
+      { id: 'c-outdoor-area', name: 'Landscape & Utility', description: 'Bulkheads, IP65 battens, foot lamps and bollards.' },
     ],
   },
   {
-    id: 'c-highbay', name: 'High Bays', imageId: 'm-warehouse-aisle',
-    description: 'Industrial high bays for warehouses, factories and logistics hubs with mounting heights of 6–18 m.',
+    id: 'c-industrial', name: 'Industrial Lights', imageId: 'ls-cat-industrial',
+    description: 'Industrial lighting improves working conditions, safety and morale. Lumens industrial luminaires suit everything from shop floors to hazardous areas.',
     children: [
-      { id: 'c-highbay-ufo', name: 'UFO High Bays', description: 'Round die-cast high bays with interchangeable optics.' },
-      { id: 'c-highbay-linear', name: 'Linear High Bays', description: 'Linear high bays for narrow racking aisles.' },
+      { id: 'c-industrial-highbay', name: 'High Bays', description: 'Round and linear high bays for warehouses and factories.' },
+      { id: 'c-industrial-batten', name: 'Battens & Well Glass', description: 'Industrial battens and well-glass luminaires for plant areas.' },
     ],
   },
   {
-    id: 'c-flood', name: 'Flood Lights', imageId: 'm-logistics-yard',
-    description: 'Area, facade and sports floodlights engineered for outdoor duty and surge protection.',
+    id: 'c-facade', name: 'Facade Lights', imageId: 'ls-cat-facade',
+    description: 'Facade lighting creates a strong first impression, accentuating architectural details and presenting the whole building in an attractive way.',
     children: [
-      { id: 'c-flood-area', name: 'Area Flood Lights', description: 'Wide-beam floods for yards, parking and perimeters.' },
-      { id: 'c-flood-sports', name: 'Sports Flood Lights', description: 'Narrow-beam, high-output floods for courts and stadiums.' },
+      { id: 'c-facade-flood', name: 'Facade Flood Lights', description: 'RGB and white flood lights for facades and landmarks.' },
+      { id: 'c-facade-washer', name: 'Wall Washers', description: 'Linear wall washers for continuous grazing and washing.' },
     ],
   },
   {
-    id: 'c-street', name: 'Street Lights', imageId: 'm-city-dusk',
-    description: 'Road and highway luminaires compliant with IS 10322, with 10 kV surge protection and smart-ready drivers.',
+    id: 'c-cleanroom', name: 'Pharmacy & Clean Room', imageId: 'ls-cat-pharmacy',
+    description: 'Clean-room and pharmacy lighting that guides customers, highlights products and meets the hygiene needs of pharmaceutical and healthcare spaces.',
     children: [
-      { id: 'c-street-urban', name: 'Urban Street Lights', description: 'For residential roads and city streets.' },
-      { id: 'c-street-highway', name: 'Highway Lights', description: 'High-output luminaires for highways and expressways.' },
-      { id: 'c-street-solar', name: 'Solar Street Lights', description: 'All-in-one solar lights for off-grid roads and campuses.' },
-    ],
-  },
-  {
-    id: 'c-strip', name: 'Strip Lights', imageId: 'm-retail-store',
-    description: 'Flexible strips, neon flex and aluminium profiles for coves, signage and retail displays.',
-    children: [
-      { id: 'c-strip-flex', name: 'Flexible Strips', description: '12 V and 24 V strips for coves and under-cabinet runs.' },
-      { id: 'c-strip-neon', name: 'Neon Flex', description: 'Dot-free neon flex for signage and facades.' },
-      { id: 'c-strip-profile', name: 'Linear Profiles', description: 'Aluminium profiles with diffusers for continuous lines.' },
+      { id: 'c-cleanroom-lum', name: 'Clean Room Luminaires', description: 'Top-open and bottom-open clean-room fixtures in 1×1, 1×2, 1×4 and 2×2 sizes.' },
     ],
   },
 ]
@@ -74,7 +66,7 @@ export function seedCategories(): Category[] {
     out.push({
       id: parent.id, name: parent.name, slug: slugify(parent.name), parentId: null,
       description: parent.description, imageId: parent.imageId, sortOrder: pi + 1,
-      seo: { ...emptySeo(), metaTitle: `${parent.name} | Lumens LED`, metaDescription: parent.description },
+      seo: { ...emptySeo(), metaTitle: `${parent.name} | Lumens LED`, metaDescription: parent.description.slice(0, 155) },
     })
     parent.children.forEach((child, ci) => {
       out.push({
@@ -86,128 +78,183 @@ export function seedCategories(): Category[] {
   return out
 }
 
-interface ProductSeed {
-  name: string
-  sku: string
-  categoryId: string
-  kind: FixtureKind
-  watt: number
-  lumens: number
-  cct: string
+/* ---------------------------------------------------------------- families */
+
+/**
+ * The live site lists products without specifications, so every figure below is an
+ * indicative value for the product type, to be confirmed against Lumens datasheets.
+ */
+type Family = 'panel' | 'linear' | 'downlight' | 'spot' | 'decor' | 'batten' | 'highbay' | 'flood' | 'street' | 'utility' | 'facade' | 'cleanroom' | 'strip'
+
+interface FamilySpec {
+  efficacy: number
   cri: string
   ip: string
   beam: string
-  pf: string
   input: string
-  dims: string
-  weight: string
+  pf: string
   body: string
   life: string
   warranty: number
   apps: string[]
-  photos: string[]
+  doc: string
+  photo: string
+}
+
+const AC = '140–270 V AC'
+const AC_WIDE = '90–300 V AC'
+
+const FAMILY: Record<Family, FamilySpec> = {
+  panel: { efficacy: 110, cri: '>80', ip: 'IP20', beam: '120°', input: AC, pf: '>0.95', body: 'Powder-coated CRCA steel / aluminium, PMMA or PS diffuser', life: '50,000', warranty: 2, apps: ['Offices', 'Classrooms', 'Hospitals'], doc: 'd-panel-ds', photo: 'm-office-open' },
+  linear: { efficacy: 105, cri: '>80', ip: 'IP20', beam: '110°', input: AC, pf: '>0.95', body: 'Extruded aluminium profile, opal PC diffuser', life: '50,000', warranty: 2, apps: ['Offices', 'Retail', 'Lobbies'], doc: 'd-panel-ds', photo: 'm-office-ceiling' },
+  downlight: { efficacy: 95, cri: '>80', ip: 'IP20', beam: '100°', input: AC, pf: '>0.9', body: 'Die-cast aluminium, PC diffuser', life: '30,000', warranty: 2, apps: ['Corridors', 'Lobbies', 'Hospitality'], doc: 'd-downlight-ds', photo: 'm-office-corridor' },
+  spot: { efficacy: 90, cri: '>90', ip: 'IP20', beam: '24° / 36°', input: AC, pf: '>0.9', body: 'Die-cast aluminium, COB with reflector', life: '40,000', warranty: 2, apps: ['Retail', 'Showrooms', 'Galleries'], doc: 'd-downlight-ds', photo: 'm-retail-store' },
+  decor: { efficacy: 95, cri: '>80', ip: 'IP20', beam: '120°', input: AC, pf: '>0.9', body: 'Aluminium frame, opal PC diffuser', life: '40,000', warranty: 2, apps: ['Lobbies', 'Cafeterias', 'Breakout areas'], doc: 'd-panel-ds', photo: 'm-office-lobby' },
+  batten: { efficacy: 110, cri: '>80', ip: 'IP20', beam: '160°', input: AC, pf: '>0.95', body: 'PC housing, opal diffuser', life: '30,000', warranty: 2, apps: ['Corridors', 'Back-of-house', 'Parking'], doc: 'd-panel-ds', photo: 'm-office-corridor' },
+  highbay: { efficacy: 140, cri: '>70', ip: 'IP65', beam: '60° / 90° / 120°', input: AC_WIDE, pf: '>0.95', body: 'Die-cast aluminium heat sink, tempered glass / PC lens', life: '50,000', warranty: 3, apps: ['Warehouses', 'Factories', 'Workshops'], doc: 'd-highbay-ds', photo: 'm-warehouse-floor' },
+  flood: { efficacy: 120, cri: '>70', ip: 'IP66', beam: '60° / 120°', input: AC_WIDE, pf: '>0.95', body: 'Die-cast aluminium, toughened glass', life: '50,000', warranty: 3, apps: ['Yards', 'Parking', 'Perimeters'], doc: 'd-flood-ds', photo: 'm-logistics-yard' },
+  street: { efficacy: 130, cri: '>70', ip: 'IP66', beam: 'Type II', input: AC_WIDE, pf: '>0.95', body: 'Die-cast aluminium, PC lens', life: '50,000', warranty: 3, apps: ['Roads', 'Campuses', 'Townships'], doc: 'd-street-ds', photo: 'm-city-dusk' },
+  utility: { efficacy: 90, cri: '>70', ip: 'IP65', beam: '120°', input: AC, pf: '>0.9', body: 'Die-cast aluminium / PC, UV-stabilised diffuser', life: '30,000', warranty: 2, apps: ['Landscapes', 'Walkways', 'Utility areas'], doc: 'd-flood-ds', photo: 'm-house-dusk' },
+  facade: { efficacy: 80, cri: '—', ip: 'IP66', beam: '15° / 30° / 60°', input: '24 V DC / DMX512', pf: '>0.9', body: 'Die-cast aluminium, toughened glass', life: '50,000', warranty: 2, apps: ['Facades', 'Monuments', 'Hotels'], doc: 'd-flood-ds', photo: 'm-tower' },
+  cleanroom: { efficacy: 105, cri: '>80', ip: 'IP54 (room side)', beam: '110°', input: AC, pf: '>0.95', body: 'Powder-coated CRCA / SS, gasketed PC diffuser', life: '50,000', warranty: 2, apps: ['Pharma clean rooms', 'Hospitals', 'Laboratories'], doc: 'd-panel-ds', photo: 'm-lab-engineer' },
+  strip: { efficacy: 95, cri: '>80', ip: 'IP20 / IP65', beam: '120°', input: '12 V / 24 V DC', pf: '—', body: 'Flexible PCB, silicone coating on IP65 version', life: '30,000', warranty: 1, apps: ['Coves', 'Displays', 'Signage'], doc: 'd-strip-ds', photo: 'm-cafe' },
+}
+
+/* ---------------------------------------------------------------- products */
+
+interface ProductSeed {
+  name: string
+  sku: string
+  categoryId: string
+  family: Family
+  /** packshot file in /public/live/products */
+  file: string
+  watt: number
+  cct?: string
+  dims: string
   short: string
   featured?: boolean
   draft?: boolean
-  extra?: { group: string; label: string; value: string; unit: string }[]
 }
 
-const KIND_DOC: Record<FixtureKind, string> = {
-  panel: 'd-panel-ds', downlight: 'd-downlight-ds', highbay: 'd-highbay-ds',
-  flood: 'd-flood-ds', street: 'd-street-ds', strip: 'd-strip-ds',
-}
-
+/** Every product on lumensled.co.in, in the order the live site lists them. */
 const PRODUCTS: ProductSeed[] = [
-  // Panel lights
-  { name: 'Slim Panel 36W', sku: 'LP-600-36W', categoryId: 'c-panel-slim', kind: 'panel', watt: 36, lumens: 3960, cct: '4000K', cri: '>80', ip: 'IP40', beam: '120°', pf: '>0.95', input: '140–270 V AC', dims: '595 × 595 × 10', weight: '2.4', body: 'Aluminium frame, PMMA light guide', life: '50,000', warranty: 3, apps: ['Offices', 'Classrooms', 'Hospitals'], photos: ['m-office-open', 'm-office-floor'], short: 'Edge-lit 600 × 600 panel with UGR < 19 micro-prismatic diffuser for screen-heavy workspaces.', featured: true },
-  { name: 'Slim Panel 40W Tunable', sku: 'LP-600-40W-TW', categoryId: 'c-panel-slim', kind: 'panel', watt: 40, lumens: 4400, cct: '3000–6500K', cri: '>90', ip: 'IP40', beam: '120°', pf: '>0.95', input: '140–270 V AC', dims: '595 × 595 × 10', weight: '2.6', body: 'Aluminium frame, PMMA light guide', life: '50,000', warranty: 5, apps: ['Offices', 'Healthcare', 'Meeting rooms'], photos: ['m-office-lobby', 'm-office-team'], short: 'Tunable-white panel with DALI-2 driver for circadian lighting schemes.', extra: [{ group: 'Electrical', label: 'Dimming', value: 'DALI-2 / 0–10 V', unit: '' }] },
-  { name: 'Backlit Panel 45W', sku: 'LP-BL-600-45W', categoryId: 'c-panel-backlit', kind: 'panel', watt: 45, lumens: 5400, cct: '4000K', cri: '>80', ip: 'IP40', beam: '110°', pf: '>0.95', input: '140–270 V AC', dims: '595 × 595 × 32', weight: '2.9', body: 'Powder-coated steel, opal PS diffuser', life: '50,000', warranty: 3, apps: ['Retail floors', 'Offices', 'Corridors'], photos: ['m-office-floor', 'm-office-corridor'], short: 'Direct-lit panel delivering 120 lm/W, our best value per lumen for large floor plates.' },
-  { name: 'Surface Panel 24W Round', sku: 'LP-SR-300-24W', categoryId: 'c-panel-surface', kind: 'panel', watt: 24, lumens: 2400, cct: '4000K', cri: '>80', ip: 'IP44', beam: '120°', pf: '>0.9', input: '140–270 V AC', dims: 'Ø 300 × 35', weight: '0.9', body: 'Die-cast aluminium, opal PC diffuser', life: '40,000', warranty: 2, apps: ['Corridors', 'Washrooms', 'Stairwells'], photos: ['m-office-corridor'], short: 'Round surface panel for concrete ceilings, with an IP44 seal for humid areas.', draft: true },
-
-  // Downlights
-  { name: 'COB Downlight 18W', sku: 'DL-COB-18W', categoryId: 'c-downlight-cob', kind: 'downlight', watt: 18, lumens: 1620, cct: '3000K', cri: '>90', ip: 'IP20', beam: '36°', pf: '>0.9', input: '140–270 V AC', dims: 'Ø 120 × 95', weight: '0.6', body: 'Die-cast aluminium heat sink, anti-glare reflector', life: '50,000', warranty: 3, apps: ['Hotel lobbies', 'Retail', 'Restaurants'], photos: ['m-restaurant', 'm-hotel-room'], short: 'Deep-recessed COB downlight with CRI 90 for warm, accurate colour in hospitality spaces.', featured: true },
-  { name: 'COB Downlight 30W', sku: 'DL-COB-30W', categoryId: 'c-downlight-cob', kind: 'downlight', watt: 30, lumens: 2850, cct: '4000K', cri: '>90', ip: 'IP20', beam: '24°', pf: '>0.95', input: '140–270 V AC', dims: 'Ø 160 × 120', weight: '1.1', body: 'Die-cast aluminium heat sink, anti-glare reflector', life: '50,000', warranty: 3, apps: ['Atriums', 'Showrooms', 'Airports'], photos: ['m-office-lobby'], short: 'High-output COB downlight for 5–8 m ceilings in atriums and showrooms.' },
-  { name: 'Slim Downlight 12W', sku: 'DL-SL-12W', categoryId: 'c-downlight-slim', kind: 'downlight', watt: 12, lumens: 1200, cct: '4000K', cri: '>80', ip: 'IP44', beam: '110°', pf: '>0.9', input: '140–270 V AC', dims: 'Ø 170 × 25', weight: '0.3', body: 'Aluminium, opal PC diffuser', life: '30,000', warranty: 2, apps: ['Residential', 'Corridors', 'Washrooms'], photos: ['m-office-corridor'], short: 'Ultra-slim downlight that fits in 30 mm false ceilings, with an external constant-current driver.' },
-  { name: 'Track Spot 20W', sku: 'DL-TRK-20W', categoryId: 'c-downlight-spot', kind: 'downlight', watt: 20, lumens: 1900, cct: '3000K', cri: '>95', ip: 'IP20', beam: '15° / 24° / 36°', pf: '>0.9', input: '140–270 V AC', dims: 'Ø 75 × 160', weight: '0.7', body: 'Die-cast aluminium, 3-circuit track adaptor', life: '50,000', warranty: 3, apps: ['Retail', 'Galleries', 'Showrooms'], photos: ['m-retail-store', 'm-retail-racks'], short: 'Rotating track spot with CRI 95 and interchangeable optics for merchandise that has to look right.', featured: true },
-
-  // High bays
-  { name: 'UFO High Bay 100W', sku: 'HB-UFO-100W', categoryId: 'c-highbay-ufo', kind: 'highbay', watt: 100, lumens: 15000, cct: '5700K', cri: '>70', ip: 'IP65', beam: '90°', pf: '>0.95', input: '100–300 V AC', dims: 'Ø 280 × 150', weight: '2.8', body: 'Die-cast aluminium, tempered glass', life: '60,000', warranty: 5, apps: ['Warehouses', 'Factories', 'Workshops'], photos: ['m-warehouse-floor', 'm-sparks'], short: '150 lm/W UFO high bay for 6–9 m mounting heights, with 6 kV surge protection as standard.' },
-  { name: 'UFO High Bay 150W', sku: 'HB-UFO-150W', categoryId: 'c-highbay-ufo', kind: 'highbay', watt: 150, lumens: 22500, cct: '5700K', cri: '>70', ip: 'IP65', beam: '60° / 90° / 120°', pf: '>0.95', input: '100–300 V AC', dims: 'Ø 330 × 160', weight: '3.6', body: 'Die-cast aluminium, tempered glass', life: '60,000', warranty: 5, apps: ['Warehouses', 'Manufacturing', 'Cold storage'], photos: ['m-warehouse-aisle', 'm-factory-robots'], short: 'Our best-selling industrial fixture. It replaces 400 W metal halide one-for-one and cuts energy use by up to 62%.', featured: true },
-  { name: 'UFO High Bay 200W Sensor', sku: 'HB-UFO-200W-MS', categoryId: 'c-highbay-ufo', kind: 'highbay', watt: 200, lumens: 30000, cct: '5000K', cri: '>80', ip: 'IP65', beam: '90°', pf: '>0.95', input: '100–300 V AC', dims: 'Ø 360 × 175', weight: '4.4', body: 'Die-cast aluminium, PC lens', life: '60,000', warranty: 5, apps: ['Logistics hubs', 'Aircraft hangars', 'Factories'], photos: ['m-warehouse-floor'], short: 'High-output bay with a built-in microwave occupancy sensor that dims to 20% when aisles are empty.', extra: [{ group: 'Electrical', label: 'Sensor', value: 'Microwave, 5.8 GHz', unit: '' }] },
-  { name: 'Linear High Bay 120W', sku: 'HB-LIN-120W', categoryId: 'c-highbay-linear', kind: 'highbay', watt: 120, lumens: 18000, cct: '5000K', cri: '>80', ip: 'IP65', beam: '30° × 90°', pf: '>0.95', input: '100–300 V AC', dims: '1200 × 90 × 75', weight: '3.1', body: 'Extruded aluminium, PC lens', life: '60,000', warranty: 5, apps: ['Racking aisles', 'Cold storage', 'Distribution centres'], photos: ['m-warehouse-aisle'], short: 'Asymmetric linear optics put light on the rack faces instead of the aisle floor.' },
-
-  // Flood lights
-  { name: 'Area Flood 100W', sku: 'FL-AR-100W', categoryId: 'c-flood-area', kind: 'flood', watt: 100, lumens: 13000, cct: '5700K', cri: '>70', ip: 'IP66', beam: '120°', pf: '>0.95', input: '100–300 V AC', dims: '330 × 290 × 60', weight: '2.9', body: 'Die-cast aluminium, toughened glass', life: '50,000', warranty: 3, apps: ['Parking lots', 'Perimeters', 'Loading docks'], photos: ['m-logistics-yard'], short: 'Wide-beam area flood for yards and perimeters, with a 10 kV surge protection device.' },
-  { name: 'Area Flood 200W', sku: 'FL-AR-200W', categoryId: 'c-flood-area', kind: 'flood', watt: 200, lumens: 26000, cct: '5700K', cri: '>70', ip: 'IP66', beam: '60° / 120°', pf: '>0.95', input: '100–300 V AC', dims: '420 × 360 × 70', weight: '5.2', body: 'Die-cast aluminium, toughened glass', life: '50,000', warranty: 5, apps: ['Container yards', 'Ports', 'Building facades'], photos: ['m-logistics-yard', 'm-tower'], short: 'Heavy-duty flood with stainless-steel hardware for coastal and port installations.' },
-  { name: 'Sports Flood 400W', sku: 'FL-SP-400W', categoryId: 'c-flood-sports', kind: 'flood', watt: 400, lumens: 58000, cct: '5700K', cri: '>80', ip: 'IP66', beam: '15° / 25° / 40°', pf: '>0.95', input: '100–300 V AC', dims: '560 × 440 × 110', weight: '9.8', body: 'Die-cast aluminium, PC lenses', life: '80,000', warranty: 5, apps: ['Stadiums', 'Courts', 'Training grounds'], photos: ['m-highway-night'], short: 'Narrow-beam sports flood with glare shields, rated for broadcast-ready flicker below 1%.', featured: true },
-  { name: 'Facade Flood 50W RGBW', sku: 'FL-FC-50W-RGBW', categoryId: 'c-flood-area', kind: 'flood', watt: 50, lumens: 4200, cct: 'RGBW', cri: '—', ip: 'IP66', beam: '10° × 60°', pf: '>0.9', input: '24 V DC', dims: '500 × 90 × 80', weight: '1.6', body: 'Extruded aluminium, PC lens', life: '50,000', warranty: 3, apps: ['Facades', 'Monuments', 'Bridges'], photos: ['m-tower', 'm-house-dusk'], short: 'DMX-controlled wall-washer for architectural facades and landmark lighting.', draft: true },
-
-  // Street lights
-  { name: 'Urban Street 60W', sku: 'SL-UR-60W', categoryId: 'c-street-urban', kind: 'street', watt: 60, lumens: 8400, cct: '4000K', cri: '>70', ip: 'IP66', beam: 'Type II', pf: '>0.95', input: '100–300 V AC', dims: '560 × 220 × 90', weight: '3.8', body: 'Die-cast aluminium, PC lens', life: '60,000', warranty: 5, apps: ['Residential roads', 'Campuses', 'Township streets'], photos: ['m-city-dusk', 'm-city-street'], short: 'IS 10322-compliant street light with Type II optics for 7–9 m poles on residential roads.' },
-  { name: 'Urban Street 90W Smart', sku: 'SL-UR-90W-NEMA', categoryId: 'c-street-urban', kind: 'street', watt: 90, lumens: 12600, cct: '4000K', cri: '>70', ip: 'IP66', beam: 'Type II / III', pf: '>0.95', input: '100–300 V AC', dims: '640 × 260 × 95', weight: '4.6', body: 'Die-cast aluminium, PC lens', life: '60,000', warranty: 7, apps: ['Smart cities', 'Municipal roads', 'Industrial parks'], photos: ['m-city-street'], short: 'Smart-city ready, with a 7-pin NEMA socket for CCMS controllers and remote dimming.', featured: true, extra: [{ group: 'Electrical', label: 'Control', value: 'NEMA 7-pin, DALI', unit: '' }] },
-  { name: 'Highway Light 150W', sku: 'SL-HW-150W', categoryId: 'c-street-highway', kind: 'street', watt: 150, lumens: 21000, cct: '5700K', cri: '>70', ip: 'IP66', beam: 'Type III', pf: '>0.95', input: '100–300 V AC', dims: '760 × 300 × 110', weight: '6.9', body: 'Die-cast aluminium, toughened glass', life: '80,000', warranty: 7, apps: ['Highways', 'Expressways', 'Flyovers'], photos: ['m-highway-night', 'm-power-lines'], short: 'High-mast compatible highway luminaire with a 20 kV surge protection device for lightning-prone corridors.' },
-  { name: 'Solar Street 40W All-in-One', sku: 'SL-SOL-40W', categoryId: 'c-street-solar', kind: 'street', watt: 40, lumens: 6400, cct: '5700K', cri: '>70', ip: 'IP65', beam: 'Type II', pf: '—', input: 'Integrated 90 Wp panel, LiFePO₄', dims: '1100 × 400 × 60', weight: '11.5', body: 'Aluminium housing, integrated mono-PERC panel', life: '50,000', warranty: 3, apps: ['Rural roads', 'Campuses', 'Parks'], photos: ['m-solar', 'm-city-dusk'], short: 'Off-grid street light with three nights of battery autonomy and PIR-based dimming.' },
-
-  // Strip lights
-  { name: 'Flex Strip 14.4W/m 24V', sku: 'ST-FX-14W-24V', categoryId: 'c-strip-flex', kind: 'strip', watt: 14.4, lumens: 1500, cct: '3000K', cri: '>90', ip: 'IP20', beam: '120°', pf: '—', input: '24 V DC', dims: '5000 × 10 × 2 (reel)', weight: '0.2', body: 'FPC with 3M adhesive', life: '35,000', warranty: 2, apps: ['Coves', 'Kitchens', 'Shelving'], photos: ['m-cafe', 'm-hotel-room'], short: 'High-density 2835 strip with 120 LEDs/m for seamless cove lines without hot spots.' },
-  { name: 'COB Strip 10W/m Dot-free', sku: 'ST-COB-10W', categoryId: 'c-strip-flex', kind: 'strip', watt: 10, lumens: 1050, cct: '4000K', cri: '>90', ip: 'IP20', beam: '180°', pf: '—', input: '24 V DC', dims: '5000 × 8 × 2 (reel)', weight: '0.15', body: 'FPC with 3M adhesive', life: '35,000', warranty: 2, apps: ['Display cases', 'Joinery', 'Mirrors'], photos: ['m-retail-racks'], short: 'Continuous dot-free COB strip for shallow profiles and glossy surfaces.' },
-  { name: 'Neon Flex 8W/m', sku: 'ST-NF-8W', categoryId: 'c-strip-neon', kind: 'strip', watt: 8, lumens: 480, cct: '2700K', cri: '>80', ip: 'IP67', beam: '120°', pf: '—', input: '24 V DC', dims: '5000 × 16 × 8 (reel)', weight: '0.9', body: 'Silicone extrusion', life: '30,000', warranty: 2, apps: ['Signage', 'Facades', 'Landscape'], photos: ['m-cafe', 'm-bulbs'], short: 'UV-stable silicone neon flex that bends to a 50 mm radius for signage and outlines.' },
-  { name: 'Recessed Profile 20W/m', sku: 'ST-PR-RC-20W', categoryId: 'c-strip-profile', kind: 'strip', watt: 20, lumens: 2000, cct: '4000K', cri: '>90', ip: 'IP40', beam: '110°', pf: '>0.9', input: '140–270 V AC (with driver)', dims: '2000 × 35 × 30', weight: '1.4', body: 'Anodised aluminium, opal PC diffuser', life: '50,000', warranty: 3, apps: ['Offices', 'Retail', 'Lobbies'], photos: ['m-office-ceiling', 'm-office-studio'], short: 'Plaster-in aluminium profile that joins into continuous lines of light with no visible gaps.' },
+  // Indoor: panels & troffers
+  { name: '2×2 Troffer', sku: 'LP-TR-22-36W', categoryId: 'c-indoor-panels', family: 'panel', file: 'troffer2x2.png', watt: 36, dims: '595 × 595 × 80 mm', short: 'Recessed 2×2 troffer with a low-glare diffuser for grid ceilings in offices and institutions.' },
+  { name: '2×2 Decorative Troffer', sku: 'LP-DT-22-36W', categoryId: 'c-indoor-panels', family: 'panel', file: 'dtroffer.png', watt: 36, dims: '595 × 595 × 80 mm', short: 'Troffer with a decorative circular diffuser that softens the look of large open-plan ceilings.' },
+  { name: '2×2 Edge Lit Panel', sku: 'LP-EL-22-36W', categoryId: 'c-indoor-panels', family: 'panel', file: 'edge-lit.png', watt: 36, dims: '595 × 595 × 12 mm', short: 'Slim edge-lit panel with even, glare-controlled light for screen-heavy workspaces.', featured: true },
+  { name: '2×2 Drop-down Light', sku: 'LP-DD-22-40W', categoryId: 'c-indoor-panels', family: 'panel', file: 'dropdown-light.png', watt: 40, dims: '595 × 595 × 70 mm', short: 'Drop-down diffuser panel that spreads light wider for meeting rooms and lobbies.' },
+  { name: '1×4 Troffer', sku: 'LP-TR-14-36W', categoryId: 'c-indoor-panels', family: 'panel', file: 'troffer1x4.png', watt: 36, dims: '1195 × 295 × 80 mm', short: 'Long-format 1×4 troffer for corridors, classrooms and linear ceiling layouts.' },
+  { name: 'Techzone Panel', sku: 'LP-TZ-14-36W', categoryId: 'c-indoor-panels', family: 'panel', file: 'techzone-product.png', watt: 36, dims: '1195 × 295 × 60 mm', short: 'Techzone ceiling luminaire for metal-tile ceilings in technology parks and data floors.' },
+  // Indoor: linear
+  { name: 'Linear Light', sku: 'LN-LL-40W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-lights.png', watt: 40, dims: '1200 × 75 × 70 mm', short: 'Surface or suspended linear luminaire that joins into continuous lines of light.', featured: true },
+  { name: 'Linear Edge Light', sku: 'LN-LE-36W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-edge-lights.jpg', watt: 36, dims: '1200 × 100 × 12 mm', short: 'Ultra-slim edge-lit linear panel for clean, minimal ceilings.' },
+  { name: 'Linear Optics', sku: 'LN-LO-30W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-optics.png', watt: 30, dims: '1200 × 50 × 50 mm', short: 'Linear luminaire with precision lens optics for focused task lighting.' },
+  { name: 'Linear Optics and Lamp', sku: 'LN-LOL-40W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-optics-lamp.png', watt: 40, dims: '1200 × 60 × 60 mm', short: 'Combines lensed spots with a linear diffuser for accent and ambient light in one line.' },
+  { name: 'Linear Honeycomb', sku: 'LN-HC-36W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-honeycomb.png', watt: 36, dims: '1200 × 70 × 65 mm', short: 'Honeycomb louvre linear for low glare in workstations and studios.' },
+  { name: 'Linear Grille', sku: 'LN-GR-36W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-grille.png', watt: 36, dims: '1200 × 70 × 65 mm', short: 'Linear luminaire with a deep grille for a crisp, architectural look.' },
+  { name: 'Linear Up-Down', sku: 'LN-UD-40W', categoryId: 'c-indoor-linear', family: 'linear', file: 'linear-updown.jpg', watt: 40, dims: '1200 × 70 × 80 mm', short: 'Suspended up-down linear that lights the ceiling as well as the desk for a brighter feel.' },
+  { name: 'LED Batten', sku: 'BT-4FT-20W', categoryId: 'c-indoor-linear', family: 'batten', file: 'ledbatten.png', watt: 20, dims: '1200 × 30 × 35 mm', short: 'Slim 4 ft batten that replaces fluorescent tube lights one-for-one.' },
+  { name: 'Strip Light', sku: 'ST-FX-14W', categoryId: 'c-indoor-linear', family: 'strip', file: 'strip-lights.png', watt: 14, cct: '3000K / 6500K / RGB', dims: '5 m reel, 10 mm wide', short: 'Flexible LED strip for coves, shelves, signage and decorative lines.' },
+  // Indoor: downlights & spots
+  { name: 'Downlight', sku: 'DL-RC-15W', categoryId: 'c-indoor-down', family: 'downlight', file: 'downlights.png', watt: 15, dims: 'Ø 170 × 45 mm', short: 'Recessed square and round downlights for corridors, lobbies and general lighting.' },
+  { name: 'Plastic Downlight', sku: 'DL-PL-12W', categoryId: 'c-indoor-down', family: 'downlight', file: 'plastic-downlight.jpg', watt: 12, dims: 'Ø 150 × 35 mm', short: 'Economical slim downlight with a lightweight polycarbonate body.' },
+  { name: 'Cylindrical Light', sku: 'CY-PD-20W', categoryId: 'c-indoor-down', family: 'downlight', file: 'cylindrical-light.png', watt: 20, dims: 'Ø 100 × 250 mm', short: 'Pendant cylinder for double-height spaces, receptions and cafeterias.' },
+  { name: 'Cylindrical COB Light', sku: 'CY-COB-30W', categoryId: 'c-indoor-down', family: 'spot', file: 'cylindrical-cobl.png', watt: 30, dims: 'Ø 100 × 260 mm', short: 'COB pendant cylinder with a narrow, punchy beam for high ceilings.' },
+  { name: 'Spot Light', sku: 'SP-COB-12W', categoryId: 'c-indoor-down', family: 'spot', file: 'spot-lights.png', watt: 12, dims: 'Ø 95 × 70 mm', short: 'Tiltable COB spot light for accenting displays, art and feature walls.' },
+  { name: 'Track Light', sku: 'TR-COB-30W', categoryId: 'c-indoor-down', family: 'spot', file: 'track-lights.png', watt: 30, dims: 'Ø 80 × 180 mm', short: 'Rotating track spot with high colour rendering for retail and showrooms.', featured: true },
+  // Indoor: architectural & decorative
+  { name: 'Architectural Light', sku: 'AR-GEO-60W', categoryId: 'c-indoor-decor', family: 'decor', file: 'architect-light.png', watt: 60, dims: 'Custom geometry', short: 'Custom geometric suspended profiles: rings, hexagons and lines built to your layout.' },
+  { name: 'Circular Drum Light', sku: 'DL-CD-24W', categoryId: 'c-indoor-decor', family: 'decor', file: 'c-drumlight.png', watt: 24, dims: 'Ø 400 × 90 mm', short: 'Surface-mounted drum light with a soft opal diffuser for lobbies and corridors.' },
+  { name: 'Glory Surface Light', sku: 'DL-GL-18W', categoryId: 'c-indoor-decor', family: 'decor', file: 'glory.jpg', watt: 18, dims: 'Ø 300 × 100 mm', short: 'Domed surface light with a clean, frameless look.' },
+  { name: 'Hexa Moon Light', sku: 'AR-HX-48W', categoryId: 'c-indoor-decor', family: 'decor', file: 'hexa-moonlight.jpg', watt: 48, dims: '600 mm across flats', short: 'Hexagonal moon light that tiles into honeycomb patterns across large ceilings.', featured: true },
+  { name: 'Triangle Moon Light', sku: 'AR-TR-36W', categoryId: 'c-indoor-decor', family: 'decor', file: 'triangle-moon-light.jpg', watt: 36, dims: '600 mm side', short: 'Triangular moon light for distinctive ceiling patterns in offices and lobbies.', draft: true },
+  // Outdoor
+  { name: 'Street Light', sku: 'SL-ST-90W', categoryId: 'c-outdoor-street', family: 'street', file: 'street-lights.png', watt: 90, dims: '600 × 250 × 90 mm', short: 'Pole-mounted LED street light for roads, campuses and townships.', featured: true },
+  { name: 'Flood Light', sku: 'FL-FD-150W', categoryId: 'c-outdoor-street', family: 'flood', file: 'flood-light.png', watt: 150, dims: '370 × 320 × 70 mm', short: 'Rugged floodlight for yards, parking, perimeters and building exteriors.' },
+  { name: 'Bulk Head', sku: 'OD-BH-12W', categoryId: 'c-outdoor-area', family: 'utility', file: 'bulk-head.png', watt: 12, dims: '260 × 150 × 100 mm', short: 'Weatherproof bulkhead for staircases, entrances and plant rooms.' },
+  { name: 'IP65 Batten', sku: 'OD-BT65-36W', categoryId: 'c-outdoor-area', family: 'batten', file: 'ip65-batten.png', watt: 36, dims: '1250 × 90 × 80 mm', short: 'Sealed IP65 batten for car parks, canopies, cold rooms and wash-down areas.' },
+  { name: 'Foot Lamp', sku: 'OD-FL-6W', categoryId: 'c-outdoor-area', family: 'utility', file: 'foot-lamps.png', watt: 6, dims: '150 × 100 × 60 mm', short: 'Recessed step and foot lamp for walkways and stairs.' },
+  { name: 'Bollard Light', sku: 'OD-BL-12W', categoryId: 'c-outdoor-area', family: 'utility', file: 'bollard-lights.png', watt: 12, dims: 'Ø 110 × 800 mm', short: 'Bollard light for driveways, gardens and pedestrian paths.' },
+  // Industrial
+  { name: 'Industrial Batten', sku: 'IN-BT-40W', categoryId: 'c-industrial-batten', family: 'batten', file: 'industrial-batten.png', watt: 40, dims: '1200 × 75 × 60 mm', short: 'Heavy-duty batten for factory aisles, plant rooms and workshops.' },
+  { name: 'High Bay', sku: 'HB-UFO-150W', categoryId: 'c-industrial-highbay', family: 'highbay', file: 'highbay.png', watt: 150, dims: 'Ø 330 × 160 mm', short: 'Round high bay for warehouses and factories, replacing 400 W metal halide fittings.', featured: true },
+  { name: 'Linear High Bay', sku: 'HB-LIN-120W', categoryId: 'c-industrial-highbay', family: 'highbay', file: 'linear-highbay.png', watt: 120, dims: '1200 × 90 × 75 mm', short: 'Linear high bay that puts light on the rack faces of narrow warehouse aisles.' },
+  { name: 'Well Glass', sku: 'IN-WG-60W', categoryId: 'c-industrial-batten', family: 'highbay', file: 'well-glass.png', watt: 60, dims: 'Ø 230 × 280 mm', short: 'Well-glass luminaire for process plants, utilities and outdoor industrial areas.' },
+  // Facade
+  { name: 'Facade Flood Light RGB 36W', sku: 'FC-FL-36W-RGB', categoryId: 'c-facade-flood', family: 'facade', file: 'fascade-flood-lights.png', watt: 36, cct: 'RGB', dims: 'Ø 180 × 200 mm', short: 'Round RGB facade flood for colour washing of columns and landmarks.' },
+  { name: 'Facade Flood Light RGBW 48W', sku: 'FC-FL-48W-RGBW', categoryId: 'c-facade-flood', family: 'facade', file: 'fascade-flood-lights2.png', watt: 48, cct: 'RGBW', dims: '220 × 220 × 120 mm', short: 'Square RGBW flood with DMX control for dynamic facade scenes.', featured: true },
+  { name: 'Facade Flood Light 72W', sku: 'FC-FL-72W', categoryId: 'c-facade-flood', family: 'facade', file: 'fascade-flood-lights3.png', watt: 72, cct: 'Amber / RGB', dims: '320 × 160 × 120 mm', short: 'High-output rectangular flood for tall facades and towers.' },
+  { name: 'Facade Flood Light 24W', sku: 'FC-FL-24W', categoryId: 'c-facade-flood', family: 'facade', file: 'fascade-flood-lights4.png', watt: 24, cct: 'RGB', dims: '150 × 120 × 110 mm', short: 'Compact flood for accent lighting of signage and architectural details.' },
+  { name: 'Linear Wall Washer', sku: 'FC-WW-24W', categoryId: 'c-facade-washer', family: 'facade', file: 'linear-wall-washer.png', watt: 24, cct: 'RGB / 3000K', dims: '1000 × 50 × 60 mm', short: 'Linear wall washer for continuous grazing along facades, bridges and parapets.' },
+  // Pharmacy & clean room
+  { name: '1×1 Clean Room Light', sku: 'CR-11-18W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-1x1-cleanroom.jpg', watt: 18, dims: '300 × 300 mm', short: 'Compact gasketed clean-room luminaire for airlocks, passages and small rooms.' },
+  { name: '1×2 Clean Room Light', sku: 'CR-12-24W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-1x2clean-room.jpg', watt: 24, dims: '600 × 300 mm', short: 'Sealed 1×2 clean-room fixture for pharma and lab spaces.' },
+  { name: 'Bottom Open Clean Room Light', sku: 'CR-BO-36W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-bottom-open-cleanroom.jpg', watt: 36, dims: '600 × 600 mm', short: 'Bottom-opening clean-room light, serviced from inside the room.' },
+  { name: '1×4 Clean Room Light', sku: 'CR-14-36W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-1x4cleanroom.jpg', watt: 36, dims: '1200 × 300 mm', short: 'Long-format clean-room luminaire for production corridors and filling lines.' },
+  { name: 'Top Open Clean Room Light', sku: 'CR-TO-36W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-top-open-clean-room.jpg', watt: 36, dims: '600 × 600 mm', short: 'Top-opening clean-room light, serviced from the walkable ceiling void.' },
+  { name: '2×2 Clean Room Light', sku: 'CR-22-36W', categoryId: 'c-cleanroom-lum', family: 'cleanroom', file: 'cleanroom-2x2cleanroom.jpg', watt: 36, dims: '600 × 600 mm', short: 'Flush 2×2 clean-room luminaire with a gasketed diffuser for GMP areas.', featured: true },
 ]
 
-function buildSpecs(p: ProductSeed): SpecGroup[] {
-  const groups: SpecGroup[] = [
+/** Packshot files with alt text, consumed by the media seed. */
+export const PRODUCT_PACKSHOTS = PRODUCTS.map((p) => ({ file: p.file, alt: `${p.name} by Lumens LED` }))
+
+const INDICATIVE_NOTE = 'Indicative values for this product type. Confirm against the latest Lumens datasheet.'
+
+function buildSpecs(p: ProductSeed, f: FamilySpec, lumens: number, cct: string): SpecGroup[] {
+  const perMetre = p.family === 'strip'
+  return [
     {
       id: `${p.sku}-g-e`, name: 'Electrical', rows: [
-        { id: `${p.sku}-e1`, label: 'Power', value: String(p.watt), unit: p.kind === 'strip' ? 'W/m' : 'W' },
-        { id: `${p.sku}-e2`, label: 'Input voltage', value: p.input, unit: '' },
-        { id: `${p.sku}-e3`, label: 'Power factor', value: p.pf, unit: '' },
+        { id: `${p.sku}-e1`, label: 'Power', value: String(p.watt), unit: perMetre ? 'W/m' : 'W' },
+        { id: `${p.sku}-e2`, label: 'Input voltage', value: f.input, unit: '' },
+        { id: `${p.sku}-e3`, label: 'Power factor', value: f.pf, unit: '' },
       ],
     },
     {
       id: `${p.sku}-g-o`, name: 'Optical', rows: [
-        { id: `${p.sku}-o1`, label: 'Luminous flux', value: p.lumens.toLocaleString('en-IN'), unit: p.kind === 'strip' ? 'lm/m' : 'lm' },
-        { id: `${p.sku}-o2`, label: 'Efficacy', value: String(Math.round(p.lumens / p.watt)), unit: 'lm/W' },
-        { id: `${p.sku}-o3`, label: 'Colour temperature', value: p.cct, unit: '' },
-        { id: `${p.sku}-o4`, label: 'Colour rendering (CRI)', value: p.cri, unit: 'Ra' },
-        { id: `${p.sku}-o5`, label: 'Beam angle', value: p.beam, unit: '' },
+        { id: `${p.sku}-o1`, label: 'Luminous flux', value: lumens.toLocaleString('en-IN'), unit: perMetre ? 'lm/m' : 'lm' },
+        { id: `${p.sku}-o2`, label: 'Efficacy', value: String(f.efficacy), unit: 'lm/W' },
+        { id: `${p.sku}-o3`, label: 'Colour temperature', value: cct, unit: '' },
+        { id: `${p.sku}-o4`, label: 'Colour rendering (CRI)', value: f.cri, unit: 'Ra' },
+        { id: `${p.sku}-o5`, label: 'Beam angle', value: f.beam, unit: '' },
       ],
     },
     {
       id: `${p.sku}-g-p`, name: 'Physical', rows: [
-        { id: `${p.sku}-p1`, label: 'Dimensions', value: p.dims, unit: 'mm' },
-        { id: `${p.sku}-p2`, label: 'Weight', value: p.weight, unit: 'kg' },
-        { id: `${p.sku}-p3`, label: 'Ingress protection', value: p.ip, unit: '' },
-        { id: `${p.sku}-p4`, label: 'Body', value: p.body, unit: '' },
-        { id: `${p.sku}-p5`, label: 'Rated life (L70)', value: p.life, unit: 'h' },
-        { id: `${p.sku}-p6`, label: 'Warranty', value: String(p.warranty), unit: 'years' },
+        { id: `${p.sku}-p1`, label: 'Dimensions', value: p.dims.replace(/ mm$/, ''), unit: p.dims.endsWith(' mm') ? 'mm' : '' },
+        { id: `${p.sku}-p2`, label: 'Ingress protection', value: f.ip, unit: '' },
+        { id: `${p.sku}-p3`, label: 'Body', value: f.body, unit: '' },
+        { id: `${p.sku}-p4`, label: 'Rated life (L70)', value: f.life, unit: 'h' },
+        { id: `${p.sku}-p5`, label: 'Warranty', value: String(f.warranty), unit: 'years' },
       ],
     },
   ]
-  p.extra?.forEach((x, i) => {
-    groups.find((g) => g.name === x.group)?.rows.push({ id: `${p.sku}-x${i}`, label: x.label, value: x.value, unit: x.unit })
-  })
-  return groups
 }
 
-function describe(p: ProductSeed): string {
+function describe(p: ProductSeed, f: FamilySpec): string {
   return `<p>${p.short}</p>
-<h3>Why specifiers choose it</h3>
+<h3>Built by Lumens</h3>
 <ul>
-<li><strong>${Math.round(p.lumens / p.watt)} lm/W efficacy</strong> lowers connected load and payback time against conventional fittings.</li>
-<li><strong>${p.ip} rated</strong> ${p.body.toLowerCase()} construction, assembled and burn-in tested for 8 hours at our Chakan plant.</li>
-<li><strong>${p.warranty}-year warranty</strong> backed by LM-80 LED data and TM-21 lifetime projections.</li>
+<li><strong>Made in our own plants</strong> in Bangalore and Daman, with in-house sheet metal, powder coating and electronics.</li>
+<li><strong>Quality checked at every stage</strong>, from raw material to dispatch, and BIS certified.</li>
+<li><strong>Pan-India service</strong> from a team of more than 50 engineers and technicians.</li>
 </ul>
 <h3>Typical applications</h3>
-<p>${p.apps.join(', ')}. Photometric (IES/LDT) files are available on request for DIALux and Relux layouts.</p>`
+<p>${f.apps.join(', ')}.</p>
+<p><em>${INDICATIVE_NOTE}</em></p>`
 }
 
 export function seedProducts(): Product[] {
-  const bySku = new Map<string, string>()
   const products: Product[] = PRODUCTS.map((p, i) => {
+    const f = FAMILY[p.family]
     const id = `p-${slugify(p.sku)}`
-    bySku.set(p.sku, id)
-    const artBase = ['panel', 'downlight', 'strip'].includes(p.kind) ? 0 : i % 2 ? 2 : 0
+    const lumens = Math.round((p.watt * f.efficacy) / 10) * 10
+    const cct = p.cct ?? (p.family === 'spot' || p.family === 'decor' ? '3000K / 4000K' : p.family === 'highbay' || p.family === 'flood' || p.family === 'street' ? '5700K' : '4000K / 6500K')
+    const documents: ProductDocument[] = [
+      { id: `${id}-doc1`, mediaId: f.doc, type: 'Datasheet', title: `${p.name} datasheet` },
+      { id: `${id}-doc2`, mediaId: 'd-catalogue', type: 'Brochure', title: 'Lumens LED product catalogue' },
+    ]
     return {
       id,
       name: p.name,
@@ -215,35 +262,30 @@ export function seedProducts(): Product[] {
       sku: p.sku,
       categoryId: p.categoryId,
       shortDescription: p.short,
-      description: describe(p),
+      description: describe(p, f),
       images: [
-        { mediaId: `a-${p.kind}-${artBase}`, alt: `${p.name} LED ${p.kind === 'highbay' ? 'high bay' : p.kind} fixture` },
-        ...p.photos.map((m) => ({ mediaId: m, alt: `${p.name} installed in ${p.apps[0].toLowerCase()}` })),
+        { mediaId: packshotId(p.file), alt: `${p.name} by Lumens LED` },
+        { mediaId: f.photo, alt: `${p.name} application: ${f.apps[0].toLowerCase()}` },
       ],
-      specGroups: buildSpecs(p),
-      documents: [
-        { id: `${id}-doc1`, mediaId: KIND_DOC[p.kind], type: 'Datasheet', title: `${p.name} datasheet` },
-        { id: `${id}-doc2`, mediaId: 'd-catalogue', type: 'Brochure', title: 'Product catalogue 2026' },
-        ...(p.kind === 'highbay' ? [{ id: `${id}-doc3`, mediaId: 'd-install-highbay', type: 'Installation guide' as const, title: 'High bay installation guide' }] : []),
-      ],
-      applications: p.apps,
+      specGroups: buildSpecs(p, f, lumens, cct),
+      documents,
+      applications: f.apps,
       relatedIds: [],
       seo: { metaTitle: `${p.name} (${p.sku}) | Lumens LED`, metaDescription: p.short.slice(0, 155), shareImageId: null, noIndex: false },
       status: p.draft ? 'draft' : 'published',
       featured: !!p.featured,
       sortOrder: i + 1,
       wattage: p.watt,
-      lumens: p.lumens,
-      cct: p.cct,
-      createdAt: daysAgo(200 - i * 5),
-      updatedAt: daysAgo(Math.max(1, 40 - i * 1.5)),
+      lumens,
+      cct,
+      createdAt: daysAgo(200 - i * 3),
+      updatedAt: daysAgo(Math.max(1, 45 - i)),
     }
   })
-  // Related products: siblings in the same top-level family
-  const familyOf = (catId: string) => catId.split('-').slice(0, 2).join('-')
+  // Related products: published siblings in the same sub-category, then the same family.
   products.forEach((p) => {
     p.relatedIds = products
-      .filter((o) => o.id !== p.id && familyOf(o.categoryId) === familyOf(p.categoryId) && o.status === 'published')
+      .filter((o) => o.id !== p.id && o.status === 'published' && o.categoryId === p.categoryId)
       .slice(0, 3)
       .map((o) => o.id)
   })

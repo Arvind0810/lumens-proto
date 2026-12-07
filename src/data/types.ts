@@ -258,7 +258,7 @@ export interface SiteSettings {
   social: { linkedin: string; youtube: string; instagram: string; x: string }
   defaultSeo: { metaTitle: string; metaDescription: string }
   notificationEmails: string[]
-  stats: { years: number; projects: number; cities: number; products: number }
+  stats: { years: number; plants: number; workforce: number; dailyOutput: number }
 }
 
 export interface ActivityItem {

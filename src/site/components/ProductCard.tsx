@@ -29,7 +29,7 @@ export function ProductCard({ product, categoryName, className }: { product: Pro
         <dl className="mt-4 grid grid-cols-3 gap-2 border-t pt-3 text-[12px]">
           <Spec icon={Gauge} label="Power" value={`${product.wattage} W${unit}`} />
           <Spec icon={Sun} label="Flux" value={`${fmtNumber(product.lumens)} lm`} />
-          <Spec icon={Thermometer} label="CCT" value={product.cct} />
+          <Spec icon={Thermometer} label="CCT" value={product.cct.split(" / ")[0]} />
         </dl>
       </div>
     </Link>

@@ -231,7 +231,7 @@ function ProductForm({ initial, isNew }: { initial: Product; isNew: boolean }) {
           <Section id="details" icon={Info} title="Details" description="Name, identifiers and the copy shown on the website.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Product name" htmlFor="name" required error={errors.name} className="sm:col-span-2">
-                <Input id="name" value={draft.name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Slim Panel 36W" {...errorProps('name')} />
+                <Input id="name" value={draft.name} onChange={(e) => setName(e.target.value)} placeholder="e.g. 2×2 Edge Lit Panel" {...errorProps('name')} />
               </Field>
               <Field
                 label="Slug"
@@ -260,8 +260,8 @@ function ProductForm({ initial, isNew }: { initial: Product; isNew: boolean }) {
                   {...errorProps('slug')}
                 />
               </Field>
-              <Field label="SKU" htmlFor="sku" required error={errors.sku} hint="Unique stock-keeping code, e.g. LP-600-36W">
-                <Input id="sku" value={draft.sku} onChange={(e) => patch({ sku: e.target.value.toUpperCase() })} placeholder="LP-600-36W" className="font-mono text-[13px] uppercase" {...errorProps('sku')} />
+              <Field label="SKU" htmlFor="sku" required error={errors.sku} hint="Unique stock-keeping code, e.g. LP-EL-22-36W">
+                <Input id="sku" value={draft.sku} onChange={(e) => patch({ sku: e.target.value.toUpperCase() })} placeholder="LP-EL-22-36W" className="font-mono text-[13px] uppercase" {...errorProps('sku')} />
               </Field>
               <Field label="Category" htmlFor="category" required error={errors.categoryId} className="sm:col-span-2">
                 <Select value={draft.categoryId} onValueChange={(categoryId) => patch({ categoryId })}>

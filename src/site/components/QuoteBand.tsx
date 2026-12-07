@@ -14,9 +14,9 @@ export function QuoteBand() {
         <div className="pointer-events-none absolute -top-24 -right-24 size-96 glow-amber opacity-80" />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
-            <Eyebrow tone="dark">Free lighting audit</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Send us your floor plan. We’ll send back a lux plan and a payback figure.</h2>
-            <p className="mt-3 text-paper/65">Our engineers model your site in DIALux and quote within 48 hours, at no cost.</p>
+            <Eyebrow tone="dark">Enlighten your world with Lumens</Eyebrow>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Planning a project? Tell us what you need to light.</h2>
+            <p className="mt-3 text-paper/65">Share your drawings or requirements and our team will recommend the right luminaires and send a quote.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-12 px-7">

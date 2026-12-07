@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { CheckCircle2, MapPin, Ruler } from 'lucide-react'
 import { Img } from '@/components/Img'
 import { Reveal } from '@/components/Reveal'
-import { SampleBadge } from '@/components/SampleBadge'
 import { cn, fmtNumber } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 import { QuoteBand } from '../components/QuoteBand'
@@ -10,10 +9,10 @@ import { Container, Eyebrow, PageHero } from '../components/Section'
 import { useDocTitle } from '../components/hooks'
 
 const PROCESS = [
-  { step: '01', title: 'Design', body: 'Optics, thermal and driver design in our R&D lab.' },
-  { step: '02', title: 'Make', body: 'SMT, die-casting, powder coating and assembly in Chakan.' },
-  { step: '03', title: 'Test', body: 'An 8-hour burn-in plus surge and ingress checks on every unit.' },
-  { step: '04', title: 'Support', body: 'Warranty service with replacement within 72 hours.' },
+  { step: '01', title: 'Design', body: 'A design and production team with more than 25 years in the lighting industry.' },
+  { step: '02', title: 'Make', body: 'Turret punching, extrusion, SMD assembly and 8-tank pre-treatment before powder coating.' },
+  { step: '03', title: 'Test', body: 'Quality checks at every stage, from raw material procurement to dispatch.' },
+  { step: '04', title: 'Support', body: 'A skilled service team of more than 50 people, catering pan-India.' },
 ]
 
 export default function FacilitiesPage() {
@@ -25,9 +24,9 @@ export default function FacilitiesPage() {
     <>
       <PageHero
         eyebrow="Facilities"
-        title="Designed, built and tested under our own roof"
-        description="We control every step that affects how long a luminaire lasts, from the solder joint to the 8-hour burn-in."
-        mediaId="m-factory-robots"
+        title="Six plants across India"
+        description="State-of-the-art plants in Bangalore, Daman and Vapi, capable of processing all kinds of sheet metal components, with a team that combines innovation and technology."
+        mediaId="ls-factory-floor"
       />
 
       <Container className="py-14 lg:py-20">
@@ -51,18 +50,19 @@ export default function FacilitiesPage() {
                 ))}
               </Reveal>
               <Reveal delay={80}>
-                <Eyebrow>{f.kind === 'R&D' ? 'Research & development' : 'Manufacturing'}</Eyebrow>
+                <Eyebrow>{`Plant ${i + 1}`}</Eyebrow>
                 <h2 id={`fac-${f.id}`} className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
                   {f.name}
                 </h2>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="size-4 text-amber-strong" /> {f.location.replace(' (sample)', '')}
-                    <SampleBadge />
+                    <MapPin className="size-4 text-amber-strong" /> {f.location}
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <Ruler className="size-4 text-amber-strong" /> <span className="font-mono">{fmtNumber(f.areaSqft)}</span> sq ft
-                  </span>
+                  {f.areaSqft > 0 && (
+                    <span className="flex items-center gap-1.5">
+                      <Ruler className="size-4 text-amber-strong" /> <span className="font-mono">{fmtNumber(f.areaSqft)}</span> sq ft
+                    </span>
+                  )}
                 </div>
                 <p className="mt-5 text-[16px] leading-relaxed text-ink/75">{f.summary}</p>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">

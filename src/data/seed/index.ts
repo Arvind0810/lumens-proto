@@ -1,5 +1,5 @@
 import { seedBlogs } from './blogs'
-import { seedCategories, seedProducts } from './catalogue'
+import { PRODUCT_PACKSHOTS, seedCategories, seedProducts } from './catalogue'
 import { seedCertifications, seedClients, seedFacilities, seedProjects, seedSettings, seedTestimonials } from './company'
 import { FIRST_ENQUIRY_NUMBER, seedActivity, seedEnquiries } from './enquiries'
 import { seedMedia } from './media'
@@ -8,7 +8,7 @@ import { seedRoles, seedUsers } from './people'
 export function createSeed() {
   const enquiries = seedEnquiries()
   return {
-    media: seedMedia(),
+    media: seedMedia(PRODUCT_PACKSHOTS),
     categories: seedCategories(),
     products: seedProducts(),
     blogs: seedBlogs(),

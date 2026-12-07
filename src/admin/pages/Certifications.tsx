@@ -80,7 +80,7 @@ export default function AdminCertificationsPage() {
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-muted-foreground">{c.issuer}</TableCell>
                   <TableCell className="font-mono text-[12px] whitespace-nowrap text-muted-foreground">{c.number}</TableCell>
-                  <TableCell className="tabular-nums">{c.year}</TableCell>
+                  <TableCell className="tabular-nums">{c.year > 0 ? c.year : <span className="text-muted-foreground">—</span>}</TableCell>
                   <TableCell>
                     <PublishBadge status={c.status} />
                   </TableCell>

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { ArrowRight, Mail, Menu, Phone, X } from 'lucide-react'
 import { Logo } from '@/components/Logo'
-import { SampleBadge } from '@/components/SampleBadge'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { SocialIcon, type SocialName } from '@/components/SocialIcons'
 import { Button } from '@/components/ui/button'
@@ -158,7 +157,7 @@ function SiteFooter() {
           <div>
             <Logo tone="light" name={settings.logoText} />
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-paper/60">
-              LED lighting for offices, factories, warehouses, streets and retail, designed and manufactured in India since 2008.
+              Indoor, outdoor, industrial, facade and clean-room LED lighting from the Lumens Group, manufacturing in India since 1982.
             </p>
             <ul className="mt-6 flex gap-2">
               {SOCIALS.map((s) => (
@@ -197,7 +196,7 @@ function SiteFooter() {
               {hq && (
                 <p className="leading-relaxed">
                   <span className="mb-1 flex items-center gap-2 font-medium text-paper">
-                    {hq.label} <SampleBadge />
+                    {hq.label}
                   </span>
                   {hq.lines}
                   <br />

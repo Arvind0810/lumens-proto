@@ -72,7 +72,43 @@ const PDFS: { id: string; name: string; size: number }[] = [
   { id: 'd-bis-cert', name: 'BIS-Registration-Certificate.pdf', size: 288_768 },
 ]
 
-export function seedMedia(): MediaItem[] {
+
+/**
+ * Photography from the live Lumens LED website (lumensled.co.in), self-hosted under /public/live
+ * so the demo works offline. Product shots are 600 × 600 packshots on white.
+ */
+const LIVE_SITE: { id: string; file: string; alt: string; w: number; h: number }[] = [
+  { id: 'ls-cat-indoor', file: 'site/cat-indoor.jpg', alt: 'Atrium lit with circular LED ring pendants', w: 1200, h: 900 },
+  { id: 'ls-cat-outdoor', file: 'site/cat-outdoor.jpg', alt: 'City street at night lit by LED street lights', w: 1200, h: 900 },
+  { id: 'ls-cat-industrial', file: 'site/cat-industrial.jpg', alt: 'Factory hall lit by rows of LED high bays', w: 1200, h: 900 },
+  { id: 'ls-cat-facade', file: 'site/cat-facade.jpg', alt: 'Building facade washed with warm LED light', w: 1200, h: 900 },
+  { id: 'ls-cat-pharmacy', file: 'site/cat-pharmacy.jpg', alt: 'Laboratory with clean-room LED luminaires', w: 1200, h: 900 },
+  { id: 'ls-award', file: 'site/award-ceremony.jpg', alt: 'Lumens India team receiving an award on stage', w: 768, h: 512 },
+  { id: 'ls-project-amul', file: 'site/project-amul-macho-kolkata.jpg', alt: 'Production floor at Amul Macho, Kolkata, lit by Lumens LED linear lights', w: 768, h: 768 },
+  { id: 'ls-project-marvel', file: 'site/project-marvel.jpg', alt: 'Breakout lounge at Marvel, Bangalore, with linear slot lighting', w: 768, h: 768 },
+  { id: 'ls-project-symega', file: 'site/project-symega.jpg', alt: 'Triangle moon lights at Symega, Bangalore', w: 768, h: 768 },
+  { id: 'ls-project-infosys', file: 'site/project-infosys-bubneshwar.jpg', alt: 'Hexagon moon lights in a hall at Infosys, Bhubaneswar', w: 768, h: 768 },
+  { id: 'ls-project-schunk', file: 'site/project-schink-bangalore.jpg', alt: 'Industrial bay at Schunk, Bangalore, with LED battens', w: 768, h: 768 },
+  { id: 'ls-plant-1', file: 'site/plant1.jpg', alt: 'Lumens Aircon Pvt Ltd plant, Hoskote, Bangalore', w: 768, h: 576 },
+  { id: 'ls-plant-2', file: 'site/plant2.jpg', alt: 'K C Fixtures plant, Daman', w: 768, h: 576 },
+  { id: 'ls-plant-3', file: 'site/plant3.jpg', alt: 'Lumens Industries plant, Daman', w: 768, h: 576 },
+  { id: 'ls-plant-4', file: 'site/plant4.jpg', alt: 'Lumtech carton plant, Bangalore', w: 768, h: 576 },
+  { id: 'ls-plant-5', file: 'site/plant5.jpg', alt: 'Lumens Aircon Unit-2', w: 768, h: 576 },
+  { id: 'ls-plant-6', file: 'site/plant6.jpg', alt: 'Lumens Aircon, Vapi', w: 768, h: 576 },
+  { id: 'ls-factory-floor', file: 'site/factory-floor.jpg', alt: 'Luminaire assembly line at a Lumens plant', w: 768, h: 512 },
+  { id: 'ls-human-centric', file: 'site/human-centric.jpg', alt: 'Human-centric lighting concept: mind, body, light', w: 1600, h: 876 },
+  { id: 'ls-kc-shetty', file: 'site/kc-shetty.jpg', alt: 'Mr K. C. Shetty, Chairman and Managing Director', w: 400, h: 490 },
+  { id: 'ls-team-bagjun', file: 'site/team-bagjun-shetty.jpg', alt: 'Mr Bagjun Shetty, Co-founder and Managing Director', w: 400, h: 490 },
+  { id: 'ls-team-karthik', file: 'site/team-karthik-shetty.jpg', alt: 'Mr Karthik Shetty, Co-founder and Managing Director', w: 400, h: 490 },
+  { id: 'ls-clients-mnc', file: 'site/clients-MNC.jpg', alt: 'Logos of MNC and corporate clients', w: 1600, h: 897 },
+  { id: 'ls-clients-industries', file: 'site/clients-industries.jpg', alt: 'Logos of industrial and warehouse clients', w: 1600, h: 815 },
+  { id: 'ls-clients-builders', file: 'site/clients-builders_hospitals.jpg', alt: 'Logos of builder and hospital clients', w: 1500, h: 904 },
+]
+
+/** Product packshot media id for a file in /public/live/products. */
+export const packshotId = (file: string) => `lp-${file.replace(/\.(png|jpe?g)$/i, '')}`
+
+export function seedMedia(productFiles: { file: string; alt: string }[] = []): MediaItem[] {
   const photos: MediaItem[] = PHOTOS.map((p, i) => ({
     id: p.id,
     kind: 'image',
@@ -107,5 +143,29 @@ export function seedMedia(): MediaItem[] {
     uploadedAt: daysAgo(80 - i * 3),
     uploadedBy: 'u-rahul',
   }))
-  return [...art, ...photos, ...pdfs]
+  const liveSite: MediaItem[] = LIVE_SITE.map((m, i) => ({
+    id: m.id,
+    kind: 'image',
+    name: m.file.split('/').pop() ?? m.file,
+    url: `/live/${m.file}`,
+    alt: m.alt,
+    size: 90_000 + ((i * 37_123) % 160_000),
+    width: m.w,
+    height: m.h,
+    uploadedAt: daysAgo(30 - (i % 20)),
+    uploadedBy: 'u-priya',
+  }))
+  const packshots: MediaItem[] = productFiles.map((p, i) => ({
+    id: packshotId(p.file),
+    kind: 'image',
+    name: p.file,
+    url: `/live/products/${p.file}`,
+    alt: p.alt,
+    size: 60_000 + ((i * 29_311) % 170_000),
+    width: 600,
+    height: 600,
+    uploadedAt: daysAgo(25 - (i % 15)),
+    uploadedBy: 'u-priya',
+  }))
+  return [...packshots, ...liveSite, ...art, ...photos, ...pdfs]
 }

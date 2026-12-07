@@ -7,7 +7,7 @@ import type { ActivityItem, Enquiry, EnquiryEvent, EnquiryStatus, MediaItem } fr
 import { uid } from '@/lib/utils'
 
 const STORE_KEY = 'lumen-demo-store'
-const STORE_VERSION = 6
+const STORE_VERSION = 7
 
 type CollectionKey = {
   [K in keyof SeedData]: SeedData[K] extends { id: string }[] ? K : never

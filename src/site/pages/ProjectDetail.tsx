@@ -45,14 +45,16 @@ export default function ProjectDetailPage() {
             <li className="flex items-center gap-2">
               <MapPin className="size-4 text-primary" /> {project.location}
             </li>
-            <li className="flex items-center gap-2">
-              <CalendarDays className="size-4 text-primary" /> Completed {project.year}
-            </li>
+            {project.year > 0 && (
+              <li className="flex items-center gap-2">
+                <CalendarDays className="size-4 text-primary" /> Completed {project.year}
+              </li>
+            )}
           </ul>
           <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:max-w-2xl">
             {project.highlights.map((h) => (
               <div key={h.label} className="bg-ink/80 px-4 py-5 sm:px-6">
-                <dd className="font-mono text-2xl font-semibold text-primary sm:text-3xl">{h.value}</dd>
+                <dd className="text-lg font-semibold break-words text-primary sm:text-xl">{h.value}</dd>
                 <dt className="mt-1 text-[12.5px] text-paper/60">{h.label}</dt>
               </div>
             ))}

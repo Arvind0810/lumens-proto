@@ -24,7 +24,7 @@ const BLOGS: BlogSeed[] = [
 <ul><li>Open floors and staging areas: 150–200 lux, 90° or 120° optics</li><li>Racking aisles: 200–300 lux vertical, with asymmetric linear optics</li><li>Loading docks: 300 lux, with IP65 fittings for rain ingress</li></ul>
 <h2>Add sensors where traffic is low</h2>
 <p>Aisles in slow-moving SKU zones are empty for 70–80% of a shift. Occupancy sensors that dim to 20% instead of switching off avoid the "dark aisle" complaint and typically add another 25–35% saving on top of the LED upgrade.</p>
-<blockquote>At one Bhiwandi fulfilment centre, 640 fittings delivered a 61% energy saving and a 14-month payback.</blockquote>
+<blockquote>A well-planned high bay retrofit typically cuts lighting energy by more than half and pays back within two years.</blockquote>
 <h2>Plan the installation around shifts</h2>
 <p>Use scissor lifts in off-peak windows and complete one aisle block at a time. A crew of six can typically change 40–50 fittings a night.</p>`,
   },
@@ -40,7 +40,7 @@ const BLOGS: BlogSeed[] = [
   },
   {
     title: 'Smart street lighting: what CCMS really delivers for cities',
-    excerpt: 'Centralised control and monitoring systems promise savings and fewer complaints. Here is what we have seen across 38 km of roads.',
+    excerpt: 'Centralised control and monitoring systems promise savings and fewer complaints. Here is what to look for when you specify one.',
     coverId: 'm-city-dusk', tags: ['Smart cities', 'Street lighting'], authorId: 'u-rahul', ago: 19,
     content: `<p>A centralised control and monitoring system (CCMS) links each street light to a dashboard through a NEMA socket controller. The energy savings come from scheduled dimming. Most of the operational value comes from automatic fault detection.</p>
 <h2>Three outcomes worth measuring</h2>
@@ -66,13 +66,13 @@ const BLOGS: BlogSeed[] = [
 <p>A surge protection device costs a fraction of a single truck roll to replace a failed driver.</p>`,
   },
   {
-    title: 'Inside our photometry lab: how a datasheet number is made',
-    excerpt: 'A walk through the goniophotometer, the integrating sphere and the 8-hour burn-in behind every Lumens datasheet.',
-    coverId: 'm-lab-engineer', tags: ['Engineering', 'Behind the scenes'], authorId: 'u-vikram', ago: 45,
-    content: `<p>Every luminaire family we launch spends about six weeks in our photometry lab before it reaches the catalogue. Here is what happens to it there.</p>
-<h2>Goniophotometry</h2><p>The fixture is rotated through thousands of angles to build its full light distribution, which becomes the IES and LDT files you load into DIALux.</p>
-<h2>Integrating sphere</h2><p>Total flux, CCT, CRI and chromaticity are measured at stabilised temperature. That is the source of the lumen and lm/W figures on our datasheets.</p>
-<h2>Burn-in</h2><p>On the production line, every unit (not a sample) runs for 8 hours before packing.</p>`,
+    title: 'Inside a Lumens plant: how quality is built in',
+    excerpt: 'From raw material checks to dispatch, a look at the machines, people and tests behind every Lumens LED luminaire.',
+    coverId: 'ls-factory-floor', tags: ['Manufacturing', 'Behind the scenes'], authorId: 'u-vikram', ago: 45,
+    content: `<p>Lumens LED is part of the Lumens Group, which has been making lighting luminaires for more than 45 years, first as an OEM for major brands and, since 2014, under its own LUMENS LED brand.</p>
+<h2>Machines</h2><p>Our plants in Bangalore and Daman run imported machinery from Japan, Italy, the USA and Germany: Amada turret punching, Juki and Topaz SMD assembly lines, aluminium extrusion and milling, and laser cutting for diffusers and acrylic.</p>
+<h2>Finishing</h2><p>Every metal part goes through an in-house 8-tank pre-treatment plant before powder coating, on both conveyor and batch lines, so the finish lasts in humid and coastal sites.</p>
+<h2>Testing</h2><p>Quality is checked at each stage of production, from raw material procurement to dispatch of the finished product, and all products are BIS certified.</p>`,
   },
   {
     title: 'Lighting for cold storage: what changes below 0 °C',
